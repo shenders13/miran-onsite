@@ -1,0 +1,7 @@
+sand_modules/
+_runs/
+_agent_logs/
+_sand_agent_artifacts/
+_worktrees/
+.sand/agent/.local/
+.DS_Store

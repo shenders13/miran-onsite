@@ -1,0 +1,5 @@
+module MiranAhmedWorkTrial
+
+fn main() {
+  navigate "https://withforge.com"
+}

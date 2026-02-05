@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "jsx": "preserve",
+    "lib": [
+      "es2024",
+      "dom"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "generated/*": [
+        "generated/*"
+      ]
+    }
+  }
+}

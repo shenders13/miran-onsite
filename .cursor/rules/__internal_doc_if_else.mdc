@@ -1,0 +1,41 @@
+---
+description: Conditional control flow: if/else if/else, page-context example, and scoping note (no new variable scope). Use for business branching; prefer assert for validations that should terminate on failure.
+globs:
+alwaysApply: true
+---
+
+## If/Else/Else If
+
+```Sand
+navigate "bank.com/transactions"
+gen_bool_with_page `is there a "next" button under the transactions table` -> @has_next_button
+
+if @has_next_button {
+  click `the next button`
+} else {
+  // do nothing
+}
+```
+
+If doesn't create new variable scope, so you can access variable outside the if block
+
+```sand
+if @condition {
+  gen_text `...` -> @text_var
+}
+
+// @text_var is accessible here
+```
+
+Else if is also supported, this is closest to a switch statement in other languages
+```sand
+if @condition {
+  // do something
+} else if @condition2 {
+  // do something
+} else if @condition3 {
+  // do something
+} else {
+  // do something
+}
+```

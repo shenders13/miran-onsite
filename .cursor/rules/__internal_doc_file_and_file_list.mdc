@@ -1,0 +1,38 @@
+---
+description: File and file_list types: acquiring via click_download or extract_image(_list), and extracting content by combining with open. Use for handling downloads, images, and OCR-flow; avoid for standard DOM extraction.
+globs:
+alwaysApply: true
+---
+
+# File and file list
+
+You can download a file from a page using `click_download`. 
+```sand
+navigate "example.com/download/123"
+click_download `the download button` -> @file // This will be a `file` type
+```
+
+You can also create a file by exracting image(s) from a page using `extract_image` or `extract_image_list`.
+```sand
+navigate "example.com/image/123"
+extract_image `the the user avatar` -> @image // This will be a `file` type
+extract_image_list `all images on the page` -> @image_list // This will be a `file_list` type
+```
+
+To extract text from a file, you must open a file first using `open` before extracting text from it.
+```sand
+fn file_example() -> { amount: text } {
+  navigate "..."
+  click_download `the invoice file download button` -> @invoice_file
+  open @invoice_file {
+    // Usually, this extract text will be expecting to looking inside a webpage, but since we under a file 
+    // context block, it will look inside the file content instead. Note this is only possible with images and/or pdfs files types for now. 
+    extract_text `the total amount of the invoice` -> @invoice_amount
+  }
+  
+  // File block shares variable scope with the surrounding block. You can access variables inside the open block after the open block directly.
+  gen_bool `is @invoice_amount greater than $1000` -> @is_invoice_amount_greater_than_1000
+}
+```
+
+

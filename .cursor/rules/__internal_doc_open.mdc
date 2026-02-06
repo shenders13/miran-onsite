@@ -1,0 +1,56 @@
+---
+description: File OCR context via open; use to extract text/images/tables from PDFs/images within the block without creating a new variable scope. Avoid for standard web page extraction where a navigate context suffices.
+globs:
+alwaysApply: true
+---
+
+# Open
+
+Use `open` to work with a file by running OCR and making the file the extraction context. Inside the block, `extract_*` actions read from the opened file (not a browser page). This does not create a new variable scope, so variables produced inside are available after the block.
+
+## Syntax
+
+```sand
+click_download `the file download button` -> @document
+// @document must be of type file
+open @document {
+  extract_text `the main body text` -> @body
+  extract_table `the transactions table` -> @tx_table
+}
+
+// @body and @tx_table are usable here
+```
+
+## Behavior
+- Runs OCR on the target file and sets it as the context for `extract_text(_list)`, `extract_image(_list)`, and `extract_table` within the block.
+- Does not create a new variable scope. Any variables created inside can be referenced after the block.
+
+## Examples
+
+```sand
+fn extract_invoice_total(@pdf: file) -> { total: text } {
+  open @pdf {
+    extract_text `the total amount` -> @total
+  }
+  return { total: @total }
+}
+```
+
+```sand
+// Process multiple files
+fn extract_many_invoices(@files: file_list) -> { invoices_tbl: table } {
+  pfor @f in @files {
+    open @f {
+      extract_text `the invoice number` -> @invoice_id
+      extract_text `the invoice amount` -> @invoice_amount
+    }
+  } -> @invoices_tbl
+
+  return { invoices_tbl: @invoices_tbl }
+}
+```
+
+## Guidance
+- Use `open` for PDFs/images or scanned documents where reasoning over the text/data content of the document is needed.
+- Keep blocks focused on extraction; use regular control flow outside for further logic.
+

@@ -1,0 +1,23 @@
+---
+description: Declaring static variables via js_* blocks (js_text/js_table) and passing them to functions. Use when literals are needed since inline scalars aren’t allowed in statements.
+globs:
+alwaysApply: true
+---
+
+# Declaring and passing static variables
+Sand does not support passing a inlined static value directly in a statement. So you much declare the variable value in a js statement before hand before you can use it.
+
+```Sand 
+js_text %{ "text1" }% -> @text1
+js_text %{ "text2" }% -> @text2
+some_function(@text1, @text2)
+```
+
+```Sand
+// It's common to define a static variable using js_table
+js_table %{ return { headers: ['Column 1', 'Column 2'], rows: [['Row 1', "Row 2"], ['Row 3', "Row 4"]] } }% -> @people_table
+
+pfor @row in @people_table {
+  // process each row
+}
+```

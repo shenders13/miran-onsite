@@ -1,0 +1,41 @@
+module MiranAhmedWorkTrial
+
+fn get_events(@person_info: PersonInfo, @associated_unique_reviews: table) -> table {
+  // Navigate to get page context for page_script
+  navigate `https://fde-onsite-app.onrender.com`
+
+  // Fetch all events from API
+  page_script %{
+    return fetch('https://fde-onsite-server.onrender.com/events/page/1/limit/5000')
+      .then(response => response.json())
+      .then(data => ({
+        headers: ['id', 'action', 'ip_address', 'date'],
+        rows: data.map(e => [e.id, e.action, e.ip_address, e.date])
+      }));
+  }% -> @all_events
+
+  // Calculate date range from reviews (earliest start - 60 days, latest end + 15 days)
+  gen_text_with_code `Find the earliest review_date_start from @associated_unique_reviews (dates are in MM/DD/YYYY format), subtract 60 days, return as YYYY-MM-DD` -> @range_start
+  gen_text_with_code `Find the latest review_date_end from @associated_unique_reviews (dates are in MM/DD/YYYY format), add 15 days, return as YYYY-MM-DD` -> @range_end
+
+  // Filter events within the date range
+  gen_table `From @all_events, keep only events where the date column (first 10 characters, YYYY-MM-DD) is between @range_start and @range_end (inclusive). Return all columns.` -> @filtered_events
+
+  // Get unique IPs as comma-separated string
+  gen_text_with_code `Get all unique ip_address values from @filtered_events and join them with commas` -> @unique_ips
+
+  // Navigate to geosnitch to lookup IP locations
+  navigate `https://fde-onsite-app.onrender.com/geosnitch/new`
+
+  set_input `the comma separated ip address input field` to `@unique_ips`
+
+  click `the lookup ip addresses button`
+
+  // Extract IP to country mapping
+  extract_table `the table with ip address and country columns` -> @ip_countries
+
+  // Merge country back into events
+  gen_table `Take @filtered_events and add a "country" column by looking up each ip_address in @ip_countries to get its country. Return all original columns plus country.` -> @events_with_country
+
+  return @events_with_country
+}

@@ -1,0 +1,69 @@
+---
+description: Browser action primitives: click, click_download, set_input, set_dropdown, key_press, with tips and model override example. Use after navigate with clear element prompts; avoid for file OCR (see open) or server-side JS.
+globs:
+alwaysApply: true
+---
+
+# Browser Actions
+
+These actions interact with the current browser page. Navigate first, then use natural-language targets to act on elements.
+
+- Targets may be plain strings or backticked prompts with variable interpolation (e.g., `the search bar for @query`).
+- You can override the LLM used for element selection with a model directive on supported actions.
+
+```sand
+// #model gpt-4o-mini
+click `the login button`
+```
+
+## click
+
+Click an element on the page.
+
+```sand
+click `the submit button`
+// using a variable
+click `@name's profile picture`
+```
+
+## click_download
+
+Click an element that triggers a file download and capture the file in a variable.
+
+```sand
+click_download `the export CSV button` -> @downloaded_file
+```
+
+## set_input
+
+Set a text value into an input. First argument is the target; second is the value we're typing into the input.
+
+```sand
+set_input `the search box` to `@query`
+```
+
+## set_dropdown
+
+Select a value in a dropdown. First argument is the target; second is the value we're selecting in the dropdown.
+
+```sand
+set_dropdown `the country select` to `United States`
+```
+
+## key_press
+Send a key to the page. Common keys: "Enter", "Escape", "Tab", arrow keys, etc.
+
+```sand
+key_press "Enter"
+```
+
+## Tips
+
+- Always ensure a valid navigation context before using browser actions:
+```sand
+navigate "https://example.com"
+set_input `the search box` to `Sand language`
+click `the search button`
+```
+- Prefer concise, descriptive prompts for targets; include nearby labels or context when helpful.
+

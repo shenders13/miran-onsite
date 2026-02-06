@@ -1,0 +1,26 @@
+module MiranAhmedWorkTrial
+
+
+type AlertedTransaction { 
+  transaction_id: text,
+  user_id: text,
+  direction: text,
+  amount: text,
+  date: text,
+}
+
+fn get_alerted_transactions(@coin_id: text) -> []AlertedTransaction {
+  navigate "https://fde-onsite-app.onrender.com"
+
+  set_input `the input with placeholder "Enter query...` to `@coin_id`
+
+  validate_exactly_one_view_case_button()
+
+  click `the View case button`
+
+  click `the Transactions panel`
+
+  page_gen_with_code(type []AlertedTransaction, "The alerted transactions") -> @alerted_transactions
+
+  return @alerted_transactions
+}

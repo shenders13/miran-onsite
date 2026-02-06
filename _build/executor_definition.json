@@ -1,0 +1,3972 @@
+{
+  "version": 5,
+  "json": {
+    "body": [
+      {
+        "type": "BindVariable",
+        "id": "Hk.val1",
+        "value": {
+          "type": "StringLit",
+          "value": "COIN-124232-323443"
+        },
+        "variable": "coin_id",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 5,
+          "column": 2
+        }
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc1",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_alert_typologies_from_birddesk",
+        "args": [
+          {
+            "name": "coin_id",
+            "value": {
+              "type": "VariableRef",
+              "value": "coin_id"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "alert_typologies"
+          }
+        ],
+        "outputType": {
+          "kind": "ListType",
+          "itemType": {
+            "kind": "NamedType",
+            "name": "AlertTypology",
+            "underlying": {
+              "kind": "RecordType",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "text"
+                },
+                {
+                  "name": "description",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        "loc": {
+          "path": "src/main.sand",
+          "line": 8,
+          "column": 2
+        },
+        "hash": "b8skmavcrkfjs"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc2",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_alerted_transactions",
+        "args": [
+          {
+            "name": "coin_id",
+            "value": {
+              "type": "VariableRef",
+              "value": "coin_id"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "alerted_transactions"
+          }
+        ],
+        "outputType": {
+          "kind": "ListType",
+          "itemType": {
+            "kind": "NamedType",
+            "name": "AlertedTransaction",
+            "underlying": {
+              "kind": "RecordType",
+              "fields": [
+                {
+                  "name": "transaction_id",
+                  "type": "text"
+                },
+                {
+                  "name": "user_id",
+                  "type": "text"
+                },
+                {
+                  "name": "direction",
+                  "type": "text"
+                },
+                {
+                  "name": "amount",
+                  "type": "text"
+                },
+                {
+                  "name": "date",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        "loc": {
+          "path": "src/main.sand",
+          "line": 11,
+          "column": 2
+        },
+        "hash": "eg8ioi4uoamrq"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc3",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_alerted_user_id",
+        "args": [
+          {
+            "name": "alerted_transactions",
+            "value": {
+              "type": "VariableRef",
+              "value": "alerted_transactions"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "alerted_user_id"
+          }
+        ],
+        "outputType": "text",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 14,
+          "column": 2
+        },
+        "hash": "eu82ra1dq7n9q"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc4",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_person_details",
+        "args": [
+          {
+            "name": "person_id",
+            "value": {
+              "type": "VariableRef",
+              "value": "alerted_user_id"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "person_info"
+          }
+        ],
+        "outputType": {
+          "kind": "NamedType",
+          "name": "PersonInfo",
+          "underlying": {
+            "kind": "RecordType",
+            "fields": [
+              {
+                "name": "name",
+                "type": "text"
+              },
+              {
+                "name": "userName",
+                "type": "text"
+              },
+              {
+                "name": "dob",
+                "type": "text"
+              },
+              {
+                "name": "address",
+                "type": "text"
+              },
+              {
+                "name": "phone",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        "loc": {
+          "path": "src/main.sand",
+          "line": 17,
+          "column": 2
+        },
+        "hash": "85qj8gbi7vo1s"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc5",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_payment_methods",
+        "args": [
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "payment_methods"
+          }
+        ],
+        "outputType": {
+          "kind": "ListType",
+          "itemType": {
+            "kind": "NamedType",
+            "name": "PaymentMethod",
+            "underlying": {
+              "kind": "RecordType",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "text"
+                },
+                {
+                  "name": "type",
+                  "type": "text"
+                },
+                {
+                  "name": "details",
+                  "type": "text"
+                },
+                {
+                  "name": "is_blacklisted",
+                  "type": "bool"
+                }
+              ]
+            }
+          }
+        },
+        "loc": {
+          "path": "src/main.sand",
+          "line": 20,
+          "column": 2
+        },
+        "hash": "fkeadip4rf3vm"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc6",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_transactions_for_user",
+        "args": [
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "transactions_for_user"
+          }
+        ],
+        "outputType": "table",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 23,
+          "column": 2
+        },
+        "hash": "k7bol2gr8iq4o"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc7",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_blocked_transactions_summary",
+        "args": [
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "blocked_transactions_summary"
+          }
+        ],
+        "outputType": "table",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 26,
+          "column": 2
+        },
+        "hash": "heqcnk06q8mbq"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc8",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_prior_cases",
+        "args": [
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          },
+          {
+            "name": "coin_id",
+            "value": {
+              "type": "VariableRef",
+              "value": "coin_id"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "prior_cases"
+          }
+        ],
+        "outputType": "table",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 29,
+          "column": 2
+        },
+        "hash": "2oirevh0m5au6"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc9",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_associated_unique_reviews",
+        "args": [
+          {
+            "name": "prior_cases",
+            "value": {
+              "type": "VariableRef",
+              "value": "prior_cases"
+            }
+          },
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "associated_unique_reviews"
+          }
+        ],
+        "outputType": "table",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 33,
+          "column": 2
+        },
+        "hash": "faigdp25jt22o"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc10",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "get_events",
+        "args": [
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          },
+          {
+            "name": "associated_unique_reviews",
+            "value": {
+              "type": "VariableRef",
+              "value": "associated_unique_reviews"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "events"
+          }
+        ],
+        "outputType": "table",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 36,
+          "column": 2
+        },
+        "hash": "lj847qef8739q"
+      },
+      {
+        "type": "FunctionCall",
+        "id": "Hk.fc11",
+        "isBuiltIn": false,
+        "usesPage": false,
+        "functionName": "build_report_interface",
+        "args": [
+          {
+            "name": "person_info",
+            "value": {
+              "type": "VariableRef",
+              "value": "person_info"
+            }
+          },
+          {
+            "name": "payment_methods",
+            "value": {
+              "type": "VariableRef",
+              "value": "payment_methods"
+            }
+          },
+          {
+            "name": "transactions_for_user",
+            "value": {
+              "type": "VariableRef",
+              "value": "transactions_for_user"
+            }
+          },
+          {
+            "name": "blocked_transactions_summary",
+            "value": {
+              "type": "VariableRef",
+              "value": "blocked_transactions_summary"
+            }
+          },
+          {
+            "name": "prior_cases",
+            "value": {
+              "type": "VariableRef",
+              "value": "prior_cases"
+            }
+          },
+          {
+            "name": "associated_unique_reviews",
+            "value": {
+              "type": "VariableRef",
+              "value": "associated_unique_reviews"
+            }
+          },
+          {
+            "name": "events",
+            "value": {
+              "type": "VariableRef",
+              "value": "events"
+            }
+          },
+          {
+            "name": "alert_typologies",
+            "value": {
+              "type": "VariableRef",
+              "value": "alert_typologies"
+            }
+          },
+          {
+            "name": "alerted_transactions",
+            "value": {
+              "type": "VariableRef",
+              "value": "alerted_transactions"
+            }
+          }
+        ],
+        "output": [
+          {
+            "returnedName": "%%value%%",
+            "localName": "report_interface"
+          }
+        ],
+        "outputType": "interface",
+        "loc": {
+          "path": "src/main.sand",
+          "line": 41,
+          "column": 2
+        },
+        "hash": "voobe1nraphfg"
+      }
+    ],
+    "localDefinitions": [
+      {
+        "type": "FunctionDefinition",
+        "name": "build_report_interface",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "payment_methods",
+            "type": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "PaymentMethod",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "type": "text"
+                    },
+                    {
+                      "name": "type",
+                      "type": "text"
+                    },
+                    {
+                      "name": "details",
+                      "type": "text"
+                    },
+                    {
+                      "name": "is_blacklisted",
+                      "type": "bool"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "name": "transactions_for_user",
+            "type": "table"
+          },
+          {
+            "name": "blocked_transactions_summary",
+            "type": "table"
+          },
+          {
+            "name": "prior_cases",
+            "type": "table"
+          },
+          {
+            "name": "associated_unique_reviews",
+            "type": "table"
+          },
+          {
+            "name": "events",
+            "type": "table"
+          },
+          {
+            "name": "alert_typologies",
+            "type": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "AlertTypology",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "title",
+                      "type": "text"
+                    },
+                    {
+                      "name": "description",
+                      "type": "text"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "name": "alerted_transactions",
+            "type": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "AlertedTransaction",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "transaction_id",
+                      "type": "text"
+                    },
+                    {
+                      "name": "user_id",
+                      "type": "text"
+                    },
+                    {
+                      "name": "direction",
+                      "type": "text"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "text"
+                    },
+                    {
+                      "name": "date",
+                      "type": "text"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "ReactInterface",
+            "id": "FG.react1",
+            "code": "",
+            "variable": "report_interface",
+            "componentBinding": {
+              "fileName": "report_interface.tsx-NQ9ilWTGwJo.tsx",
+              "componentName": "ReportInterface",
+              "props": {
+                "alert_typologies": "alert_typologies",
+                "alerted_transactions": "alerted_transactions",
+                "associated_unique_reviews": "associated_unique_reviews",
+                "blocked_transactions_summary": "blocked_transactions_summary",
+                "events": "events",
+                "payment_methods": "payment_methods",
+                "person_info": "person_info",
+                "prior_cases": "prior_cases",
+                "transactions_for_user": "transactions_for_user"
+              }
+            },
+            "loc": {
+              "path": "src/build_report_interface.sand",
+              "line": 15,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "FG.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "report_interface"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/build_report_interface.sand",
+              "line": 27,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/build_report_interface.sand",
+          "line": 3,
+          "column": 0
+        },
+        "hash": "1epg3952j37ra"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "enrich_transactions_with_risk_scores",
+        "params": [
+          {
+            "name": "transactions_table",
+            "type": "table"
+          },
+          {
+            "name": "username",
+            "type": "text"
+          }
+        ],
+        "returns": [
+          {
+            "name": "enriched_table",
+            "type": null
+          }
+        ],
+        "body": [
+          {
+            "type": "TransformTable",
+            "id": "Po.gtbl1",
+            "instruction": "From {{ transactions_table }}, create a table with unique combinations of coin and direction \nwhere address is not empty. \nColumns should be: coin, direction, addresses (comma-separated list of all addresses for that combo), batch_name (format: \"COIN Direction {{ username }}\" e.g. \"LTC receive {{ username }}\")",
+            "variable": "batch_groups",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 33,
+              "column": 4
+            }
+          },
+          {
+            "type": "AssignVariable",
+            "id": "Po.var1",
+            "variable": "all_risks_table",
+            "inner": {
+              "type": "ParallelForEachArray",
+              "id": "Po.pfor1",
+              "loopVariable": "group",
+              "array": {
+                "type": "VariableRef",
+                "value": "batch_groups"
+              },
+              "outputType": "table",
+              "body": [
+                {
+                  "type": "FunctionCall",
+                  "id": "Po.fc1",
+                  "isBuiltIn": false,
+                  "usesPage": false,
+                  "functionName": "get_batch_risk_scores",
+                  "args": [
+                    {
+                      "name": "coin",
+                      "value": {
+                        "type": "PropertyAccess",
+                        "base": {
+                          "type": "VariableRef",
+                          "value": "group"
+                        },
+                        "property": {
+                          "type": "StringLit",
+                          "value": "coin"
+                        }
+                      }
+                    },
+                    {
+                      "name": "direction",
+                      "value": {
+                        "type": "PropertyAccess",
+                        "base": {
+                          "type": "VariableRef",
+                          "value": "group"
+                        },
+                        "property": {
+                          "type": "StringLit",
+                          "value": "direction"
+                        }
+                      }
+                    },
+                    {
+                      "name": "addresses",
+                      "value": {
+                        "type": "PropertyAccess",
+                        "base": {
+                          "type": "VariableRef",
+                          "value": "group"
+                        },
+                        "property": {
+                          "type": "StringLit",
+                          "value": "addresses"
+                        }
+                      }
+                    },
+                    {
+                      "name": "batch_name",
+                      "value": {
+                        "type": "PropertyAccess",
+                        "base": {
+                          "type": "VariableRef",
+                          "value": "group"
+                        },
+                        "property": {
+                          "type": "StringLit",
+                          "value": "batch_name"
+                        }
+                      }
+                    }
+                  ],
+                  "output": [
+                    {
+                      "returnedName": "address_risks",
+                      "localName": "address_risks"
+                    }
+                  ],
+                  "outputType": {
+                    "kind": "RecordType",
+                    "fields": [
+                      {
+                        "name": "address_risks",
+                        "type": "table"
+                      }
+                    ]
+                  },
+                  "loc": {
+                    "path": "src/get_transactions_for_user.sand",
+                    "line": 39,
+                    "column": 8
+                  },
+                  "hash": "ets1qlpqaclcc"
+                }
+              ],
+              "loc": {
+                "path": "src/get_transactions_for_user.sand",
+                "line": 38,
+                "column": 4
+              },
+              "hash": "1saum7q7u9ne8"
+            },
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 38,
+              "column": 4
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "Po.gtbl2",
+            "instruction": "Take {{ transactions_table }} and for each row, look up its address in {{ all_risks_table }} to find the matching risk_score (use the address_risks column which contains the risk table data). \nIf address is empty or not found, set risk_score to empty string.\nReturn table with columns: id, direction, amount, date, address, coin, tx_hash, risk_score",
+            "variable": "enriched_table",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 48,
+              "column": 4
+            }
+          },
+          {
+            "type": "Return",
+            "id": "Po.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "RecordLiteral",
+                  "fields": [
+                    {
+                      "type": "Field",
+                      "name": "enriched_table",
+                      "value": {
+                        "type": "VariableRef",
+                        "value": "enriched_table"
+                      }
+                    }
+                  ]
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 52,
+              "column": 4
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_transactions_for_user.sand",
+          "line": 31,
+          "column": 0
+        },
+        "hash": "ur3lddu0sqtjg"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_account_created_date",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "9k.nav1",
+            "url": "https://fde-onsite-app.onrender.com/admin",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 76,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "9k.clk1",
+            "target": "lookup a user",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 78,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "9k.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_info.userName }}",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 80,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "9k.clk2",
+            "target": "the first view user",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 82,
+              "column": 2
+            }
+          },
+          {
+            "type": "ExtractText",
+            "id": "9k.etxt1",
+            "description": "the account created date (just the date part, not the time)",
+            "variable": "account_created",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 85,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "9k.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "account_created"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 87,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_associated_unique_reviews.sand",
+          "line": 75,
+          "column": 0
+        },
+        "hash": "fpp2d7j4cbpf8"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_alert_typologies_from_birddesk",
+        "params": [
+          {
+            "name": "coin_id",
+            "type": "text"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "5r.nav1",
+            "url": "https://fde-onsite-app.onrender.com",
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 9,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "5r.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ coin_id }}",
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 11,
+              "column": 2
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "5r.fc1",
+            "isBuiltIn": false,
+            "usesPage": true,
+            "functionName": "validate_exactly_one_view_case_button",
+            "args": [],
+            "output": [],
+            "outputType": "any",
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 13,
+              "column": 2
+            },
+            "hash": "d3361umadj7ie"
+          },
+          {
+            "type": "Click",
+            "id": "5r.clk1",
+            "target": "the View case button",
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 15,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "5r.clk2",
+            "target": "the Alerts panel",
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 17,
+              "column": 2
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "5r.page_gen_with_code2",
+            "isBuiltIn": true,
+            "usesPage": true,
+            "functionName": "page_gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "StringLit",
+                  "value": "The alert typologies"
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "alert_typologies"
+              }
+            ],
+            "outputType": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "AlertTypology",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "title",
+                      "type": "text"
+                    },
+                    {
+                      "name": "description",
+                      "type": "text"
+                    }
+                  ]
+                }
+              }
+            },
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 19,
+              "column": 2
+            },
+            "hash": "5n2ppcb7127ui"
+          },
+          {
+            "type": "Return",
+            "id": "5r.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "alert_typologies"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_alert_typologies_from_birddesk.sand",
+              "line": 21,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_alert_typologies_from_birddesk.sand",
+          "line": 8,
+          "column": 0
+        },
+        "hash": "q97uhfmj6e0hs"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_alerted_transactions",
+        "params": [
+          {
+            "name": "coin_id",
+            "type": "text"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "A6.nav1",
+            "url": "https://fde-onsite-app.onrender.com",
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 12,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "A6.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ coin_id }}",
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 14,
+              "column": 2
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "A6.fc1",
+            "isBuiltIn": false,
+            "usesPage": true,
+            "functionName": "validate_exactly_one_view_case_button",
+            "args": [],
+            "output": [],
+            "outputType": "any",
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 16,
+              "column": 2
+            },
+            "hash": "d3361umadj7ie"
+          },
+          {
+            "type": "Click",
+            "id": "A6.clk1",
+            "target": "the View case button",
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 18,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "A6.clk2",
+            "target": "the Transactions panel",
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 20,
+              "column": 2
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "A6.page_gen_with_code2",
+            "isBuiltIn": true,
+            "usesPage": true,
+            "functionName": "page_gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "StringLit",
+                  "value": "The alerted transactions"
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "alerted_transactions"
+              }
+            ],
+            "outputType": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "AlertedTransaction",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "transaction_id",
+                      "type": "text"
+                    },
+                    {
+                      "name": "user_id",
+                      "type": "text"
+                    },
+                    {
+                      "name": "direction",
+                      "type": "text"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "text"
+                    },
+                    {
+                      "name": "date",
+                      "type": "text"
+                    }
+                  ]
+                }
+              }
+            },
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 22,
+              "column": 2
+            },
+            "hash": "l4ib5bv0gj7v4"
+          },
+          {
+            "type": "Return",
+            "id": "A6.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "alerted_transactions"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_alerted_transactions.sand",
+              "line": 24,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_alerted_transactions.sand",
+          "line": 11,
+          "column": 0
+        },
+        "hash": "nj9543ra2nvrq"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_alerted_user_id",
+        "params": [
+          {
+            "name": "alerted_transactions",
+            "type": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "AlertedTransaction",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "transaction_id",
+                      "type": "text"
+                    },
+                    {
+                      "name": "user_id",
+                      "type": "text"
+                    },
+                    {
+                      "name": "direction",
+                      "type": "text"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "text"
+                    },
+                    {
+                      "name": "date",
+                      "type": "text"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "FunctionCall",
+            "id": "8u.gen_with_code1",
+            "isBuiltIn": true,
+            "usesPage": false,
+            "functionName": "gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "Prompt",
+                  "text": "The user_id from the first row in {{ alerted_transactions }}",
+                  "interpolated": {
+                    "alerted_transactions": {
+                      "type": "VariableRef",
+                      "value": "alerted_transactions"
+                    }
+                  }
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "alerted_user_id"
+              }
+            ],
+            "outputType": "text",
+            "loc": {
+              "path": "src/get_alerted_user_id.sand",
+              "line": 4,
+              "column": 2
+            },
+            "hash": "7in68p2bc6rjc"
+          },
+          {
+            "type": "Return",
+            "id": "8u.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "alerted_user_id"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_alerted_user_id.sand",
+              "line": 6,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_alerted_user_id.sand",
+          "line": 3,
+          "column": 0
+        },
+        "hash": "8an9go3tc820a"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_associated_unique_reviews",
+        "params": [
+          {
+            "name": "prior_cases",
+            "type": "table"
+          },
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "AssignVariable",
+            "id": "QJ.var1",
+            "variable": "all_reviews_raw",
+            "inner": {
+              "type": "ParallelForEachArray",
+              "id": "QJ.pfor1",
+              "loopVariable": "case",
+              "array": {
+                "type": "VariableRef",
+                "value": "prior_cases"
+              },
+              "outputType": "table",
+              "body": [
+                {
+                  "type": "FunctionCall",
+                  "id": "QJ.fc1",
+                  "isBuiltIn": false,
+                  "usesPage": false,
+                  "functionName": "get_reviews_for_case",
+                  "args": [
+                    {
+                      "name": "case_id",
+                      "value": {
+                        "type": "PropertyAccess",
+                        "base": {
+                          "type": "VariableRef",
+                          "value": "case"
+                        },
+                        "property": {
+                          "type": "StringLit",
+                          "value": "case_id"
+                        }
+                      }
+                    },
+                    {
+                      "name": "person_info",
+                      "value": {
+                        "type": "VariableRef",
+                        "value": "person_info"
+                      }
+                    }
+                  ],
+                  "output": [
+                    {
+                      "returnedName": "%%value%%",
+                      "localName": "case_reviews"
+                    }
+                  ],
+                  "outputType": "table",
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 5,
+                    "column": 4
+                  },
+                  "hash": "7e2i7nmarkn2k"
+                }
+              ],
+              "loc": {
+                "path": "src/get_associated_unique_reviews.sand",
+                "line": 4,
+                "column": 2
+              },
+              "hash": "nc1288oafvsgs"
+            },
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 4,
+              "column": 2
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "QJ.gtbl1",
+            "instruction": "Flatten {{ all_reviews_raw }} (which has case_reviews column containing tables) into one table with columns: review_id, summary, review_date_start, review_date_end. Remove duplicate review_ids.",
+            "variable": "unique_reviews",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 9,
+              "column": 2
+            }
+          },
+          {
+            "type": "AssignVariable",
+            "id": "QJ.var2",
+            "variable": "reviews_with_typologies",
+            "inner": {
+              "type": "ParallelForEachArray",
+              "id": "QJ.pfor2",
+              "loopVariable": "review",
+              "array": {
+                "type": "VariableRef",
+                "value": "unique_reviews"
+              },
+              "outputType": "table",
+              "body": [
+                {
+                  "type": "FunctionCall",
+                  "id": "QJ.fc2",
+                  "isBuiltIn": false,
+                  "usesPage": false,
+                  "functionName": "get_typologies_for_review",
+                  "args": [
+                    {
+                      "name": "review_id",
+                      "value": {
+                        "type": "PropertyAccess",
+                        "base": {
+                          "type": "VariableRef",
+                          "value": "review"
+                        },
+                        "property": {
+                          "type": "StringLit",
+                          "value": "review_id"
+                        }
+                      }
+                    }
+                  ],
+                  "output": [
+                    {
+                      "returnedName": "%%value%%",
+                      "localName": "typologies"
+                    }
+                  ],
+                  "outputType": {
+                    "kind": "ListType",
+                    "itemType": {
+                      "kind": "NamedType",
+                      "name": "AlertTypology",
+                      "underlying": {
+                        "kind": "RecordType",
+                        "fields": [
+                          {
+                            "name": "title",
+                            "type": "text"
+                          },
+                          {
+                            "name": "description",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 13,
+                    "column": 4
+                  },
+                  "hash": "p2do5p70a7kq0"
+                },
+                {
+                  "type": "JavaScript",
+                  "id": "QJ.js1",
+                  "code": " review[\"review_id\"] ",
+                  "variable": "review_id",
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 14,
+                    "column": 4
+                  }
+                },
+                {
+                  "type": "JavaScript",
+                  "id": "QJ.js2",
+                  "code": " review[\"summary\"] || \"\" ",
+                  "variable": "summary",
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 15,
+                    "column": 4
+                  }
+                },
+                {
+                  "type": "JavaScript",
+                  "id": "QJ.js3",
+                  "code": " review[\"review_date_start\"] ",
+                  "variable": "review_date_start",
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 16,
+                    "column": 4
+                  }
+                },
+                {
+                  "type": "JavaScript",
+                  "id": "QJ.js4",
+                  "code": " review[\"review_date_end\"] ",
+                  "variable": "review_date_end",
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 17,
+                    "column": 4
+                  }
+                }
+              ],
+              "loc": {
+                "path": "src/get_associated_unique_reviews.sand",
+                "line": 12,
+                "column": 2
+              },
+              "hash": "up34laaljda3s"
+            },
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 12,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "QJ.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "reviews_with_typologies"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 20,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_associated_unique_reviews.sand",
+          "line": 2,
+          "column": 0
+        },
+        "hash": "2f9nno35t19um"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_batch_risk_scores",
+        "params": [
+          {
+            "name": "coin",
+            "type": "text"
+          },
+          {
+            "name": "direction",
+            "type": "text"
+          },
+          {
+            "name": "addresses",
+            "type": "text"
+          },
+          {
+            "name": "batch_name",
+            "type": "text"
+          }
+        ],
+        "returns": [
+          {
+            "name": "address_risks",
+            "type": null
+          }
+        ],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "Eu.nav1",
+            "url": "https://fde-onsite-app.onrender.com/chain-tracer/batch-risk/new",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 56,
+              "column": 4
+            }
+          },
+          {
+            "type": "Generate",
+            "id": "Eu.gtext1",
+            "objective": "Capitalize the first letter of {{ direction }}",
+            "variable": "direction_capitalized",
+            "useCode": true,
+            "usePage": false,
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 59,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetDropdownValue",
+            "id": "Eu.drop1",
+            "target": "the network field",
+            "value": "{{ coin }}",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 62,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetDropdownValue",
+            "id": "Eu.drop2",
+            "target": "the direction field",
+            "value": "{{ direction_capitalized }}",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 63,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "Eu.input1",
+            "target": "the batch name field",
+            "value": "{{ batch_name }}",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 64,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "Eu.input2",
+            "target": "the addresses field",
+            "value": "{{ addresses }}",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 65,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "Eu.clk1",
+            "target": "the create button",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 67,
+              "column": 4
+            }
+          },
+          {
+            "type": "ExtractTable",
+            "id": "Eu.etbl1",
+            "tableDescription": "the table with addresses and risk scores",
+            "variable": "risk_table",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 70,
+              "column": 4
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "Eu.gtbl1",
+            "instruction": "From {{ risk_table }}, keep only the first row for each unique address. Columns: address, risk_score",
+            "variable": "deduped_risk_table",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 73,
+              "column": 4
+            }
+          },
+          {
+            "type": "Return",
+            "id": "Eu.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "RecordLiteral",
+                  "fields": [
+                    {
+                      "type": "Field",
+                      "name": "address_risks",
+                      "value": {
+                        "type": "VariableRef",
+                        "value": "deduped_risk_table"
+                      }
+                    }
+                  ]
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 75,
+              "column": 4
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_transactions_for_user.sand",
+          "line": 55,
+          "column": 0
+        },
+        "hash": "q86g8b16pjsek"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_blocked_transactions_summary",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "VP.nav1",
+            "url": "https://fde-onsite-app.onrender.com/admin",
+            "loc": {
+              "path": "src/get_blocked_transactions_summary.sand",
+              "line": 3,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "VP.clk1",
+            "target": "lookup a user",
+            "loc": {
+              "path": "src/get_blocked_transactions_summary.sand",
+              "line": 5,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "VP.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_info.userName }}",
+            "loc": {
+              "path": "src/get_blocked_transactions_summary.sand",
+              "line": 7,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "VP.clk2",
+            "target": "the first view user",
+            "loc": {
+              "path": "src/get_blocked_transactions_summary.sand",
+              "line": 9,
+              "column": 4
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "VP.page_gen_with_code1",
+            "isBuiltIn": true,
+            "usesPage": true,
+            "functionName": "page_gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "Prompt",
+                  "text": "the manual reviews panel",
+                  "interpolated": {}
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "blocked_transactions_summary"
+              }
+            ],
+            "outputType": "table",
+            "loc": {
+              "path": "src/get_blocked_transactions_summary.sand",
+              "line": 11,
+              "column": 4
+            },
+            "hash": "tf7eejh7c6ma8"
+          },
+          {
+            "type": "Return",
+            "id": "VP.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "blocked_transactions_summary"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_blocked_transactions_summary.sand",
+              "line": 13,
+              "column": 4
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_blocked_transactions_summary.sand",
+          "line": 2,
+          "column": 0
+        },
+        "hash": "5bqgg27m0huea"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_events",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "associated_unique_reviews",
+            "type": "table"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "F5.nav1",
+            "url": "https://fde-onsite-app.onrender.com",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 4,
+              "column": 2
+            }
+          },
+          {
+            "type": "RunPageScript",
+            "id": "F5.script1",
+            "code": "\n    return fetch('https://fde-onsite-server.onrender.com/events/page/1/limit/5000')\n      .then(response =\u003e response.json())\n      .then(data =\u003e ({\n        headers: ['id', 'action', 'ip_address', 'date'],\n        rows: data.map(e =\u003e [e.id, e.action, e.ip_address, e.date])\n      }));\n  ",
+            "variable": "all_events",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 7,
+              "column": 2
+            }
+          },
+          {
+            "type": "Generate",
+            "id": "F5.gtext1",
+            "objective": "Find the earliest review_date_start from {{ associated_unique_reviews }} (dates are in MM/DD/YYYY format), subtract 60 days, return as YYYY-MM-DD",
+            "variable": "range_start",
+            "useCode": true,
+            "usePage": false,
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 17,
+              "column": 2
+            }
+          },
+          {
+            "type": "Generate",
+            "id": "F5.gtext2",
+            "objective": "Find the latest review_date_end from {{ associated_unique_reviews }} (dates are in MM/DD/YYYY format), add 15 days, return as YYYY-MM-DD",
+            "variable": "range_end",
+            "useCode": true,
+            "usePage": false,
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 18,
+              "column": 2
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "F5.gtbl1",
+            "instruction": "From {{ all_events }}, keep only events where the date column (first 10 characters, YYYY-MM-DD) is between {{ range_start }} and {{ range_end }} (inclusive). Return all columns.",
+            "variable": "filtered_events",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 21,
+              "column": 2
+            }
+          },
+          {
+            "type": "Generate",
+            "id": "F5.gtext3",
+            "objective": "Get all unique ip_address values from {{ filtered_events }} and join them with commas",
+            "variable": "unique_ips",
+            "useCode": true,
+            "usePage": false,
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 24,
+              "column": 2
+            }
+          },
+          {
+            "type": "Navigate",
+            "id": "F5.nav2",
+            "url": "https://fde-onsite-app.onrender.com/geosnitch/new",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 27,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "F5.input1",
+            "target": "the comma separated ip address input field",
+            "value": "{{ unique_ips }}",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 29,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "F5.clk1",
+            "target": "the lookup ip addresses button",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 31,
+              "column": 2
+            }
+          },
+          {
+            "type": "ExtractTable",
+            "id": "F5.etbl1",
+            "tableDescription": "the table with ip address and country columns",
+            "variable": "ip_countries",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 34,
+              "column": 2
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "F5.gtbl2",
+            "instruction": "Take {{ filtered_events }} and add a \"country\" column by looking up each ip_address in {{ ip_countries }} to get its country. Return all original columns plus country.",
+            "variable": "events_with_country",
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 37,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "F5.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "events_with_country"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_events.sand",
+              "line": 39,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_events.sand",
+          "line": 2,
+          "column": 0
+        },
+        "hash": "no130g50gfjdq"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_from_admin_comments",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "37.nav1",
+            "url": "https://fde-onsite-app.onrender.com/admin",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 52,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "37.clk1",
+            "target": "lookup a user",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 54,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "37.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_info.userName }}",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 56,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "37.clk2",
+            "target": "the first view user",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 58,
+              "column": 2
+            }
+          },
+          {
+            "type": "RunPageScript",
+            "id": "37.script1",
+            "code": "\n    const allCases = [];\n    \n    // Helper to extract COIN-xxx-xxx from current page\n    const extractCases = () =\u003e {\n      const matches = document.body.innerText.match(/COIN-[A-Z0-9]+-[A-Z0-9]+/gi) || [];\n      matches.forEach(m =\u003e allCases.push(m));\n    };\n    \n    // Get first page\n    extractCases();\n    \n    // Check if Next is enabled and keep clicking\n    let nextBtn = [...document.querySelectorAll('button')].find(b =\u003e b.innerText.trim() === 'Next');\n    while (nextBtn \u0026\u0026 !nextBtn.hasAttribute('disabled')) {\n      nextBtn.click();\n      await new Promise(r =\u003e setTimeout(r, 500));\n      extractCases();\n      nextBtn = [...document.querySelectorAll('button')].find(b =\u003e b.innerText.trim() === 'Next');\n    }\n    \n    // Return unique cases\n    return [...new Set(allCases)];\n  ",
+            "variable": "case_ids",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 61,
+              "column": 2
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "37.gtbl1",
+            "instruction": "Create a table with column \"case_id\" from {{ case_ids }}. If empty, return empty table with case_id column.",
+            "variable": "cases",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 87,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "37.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "cases"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 89,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_prior_cases.sand",
+          "line": 51,
+          "column": 0
+        },
+        "hash": "4istt5si9643q"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_from_associated_entities",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "coin_id",
+            "type": "text"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "82.nav1",
+            "url": "https://fde-onsite-app.onrender.com/",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 23,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "82.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ coin_id }}",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 25,
+              "column": 2
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "82.fc1",
+            "isBuiltIn": false,
+            "usesPage": true,
+            "functionName": "validate_exactly_one_view_case_button",
+            "args": [],
+            "output": [],
+            "outputType": "any",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 27,
+              "column": 2
+            },
+            "hash": "d3361umadj7ie"
+          },
+          {
+            "type": "Click",
+            "id": "82.clk1",
+            "target": "the View case button",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 29,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "82.clk2",
+            "target": "{{ person_info.userName }}'s details",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 31,
+              "column": 2
+            }
+          },
+          {
+            "type": "RunPageScript",
+            "id": "82.script1",
+            "code": "\n    await new Promise(resolve =\u003e {\n      const check = () =\u003e {\n        const loading = document.querySelector('.animate-spin') || document.body.innerText.includes('Loading...');\n        if (!loading) resolve();\n        else setTimeout(check, 200);\n      };\n      check();\n    });\n  ",
+            "variable": "",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 34,
+              "column": 2
+            }
+          },
+          {
+            "type": "ExtractTable",
+            "id": "82.etbl1",
+            "tableDescription": "the prior cases from associated entities",
+            "variable": "cases",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 46,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "82.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "cases"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 48,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_prior_cases.sand",
+          "line": 22,
+          "column": 0
+        },
+        "hash": "m8oun33u7t6bc"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_from_birddesk_search",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "T1.nav1",
+            "url": "https://fde-onsite-app.onrender.com/",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 93,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "T1.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_info.userName }}",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 95,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "T1.clk1",
+            "target": "show all cases",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 97,
+              "column": 2
+            }
+          },
+          {
+            "type": "ExtractText",
+            "id": "T1.etxt1",
+            "description": "all case names (COIN-xxx-xxx format) from the cases table",
+            "variable": "case_ids",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 100,
+              "column": 2
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "T1.gtbl1",
+            "instruction": "Create a table with column \"case_id\" from {{ case_ids }}. If empty, return empty table with case_id column.",
+            "variable": "cases",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 103,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "T1.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "cases"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 105,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_prior_cases.sand",
+          "line": 92,
+          "column": 0
+        },
+        "hash": "u738k5b0q4pfi"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_payment_methods",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "CQ.nav1",
+            "url": "https://fde-onsite-app.onrender.com/admin",
+            "loc": {
+              "path": "src/get_payment_methods.sand",
+              "line": 10,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "CQ.clk1",
+            "target": "lookup a user",
+            "loc": {
+              "path": "src/get_payment_methods.sand",
+              "line": 12,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "CQ.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_info.userName }}",
+            "loc": {
+              "path": "src/get_payment_methods.sand",
+              "line": 14,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "CQ.clk2",
+            "target": "the first view user",
+            "loc": {
+              "path": "src/get_payment_methods.sand",
+              "line": 16,
+              "column": 4
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "CQ.page_gen_with_code1",
+            "isBuiltIn": true,
+            "usesPage": true,
+            "functionName": "page_gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "Prompt",
+                  "text": "the payment methods",
+                  "interpolated": {}
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "payment_methods"
+              }
+            ],
+            "outputType": {
+              "kind": "ListType",
+              "itemType": {
+                "kind": "NamedType",
+                "name": "PaymentMethod",
+                "underlying": {
+                  "kind": "RecordType",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "type": "text"
+                    },
+                    {
+                      "name": "type",
+                      "type": "text"
+                    },
+                    {
+                      "name": "details",
+                      "type": "text"
+                    },
+                    {
+                      "name": "is_blacklisted",
+                      "type": "bool"
+                    }
+                  ]
+                }
+              }
+            },
+            "loc": {
+              "path": "src/get_payment_methods.sand",
+              "line": 18,
+              "column": 4
+            },
+            "hash": "fdv87uk24s99i"
+          },
+          {
+            "type": "Return",
+            "id": "CQ.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "payment_methods"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_payment_methods.sand",
+              "line": 20,
+              "column": 4
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_payment_methods.sand",
+          "line": 9,
+          "column": 0
+        },
+        "hash": "jkksfuq5284fs"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_person_details",
+        "params": [
+          {
+            "name": "person_id",
+            "type": "text"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "Pv.nav1",
+            "url": "https://fde-onsite-app.onrender.com",
+            "loc": {
+              "path": "src/get_person_details.sand",
+              "line": 11,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "Pv.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_id }}",
+            "loc": {
+              "path": "src/get_person_details.sand",
+              "line": 13,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "Pv.clk1",
+            "target": "the first view case button",
+            "loc": {
+              "path": "src/get_person_details.sand",
+              "line": 15,
+              "column": 2
+            }
+          },
+          {
+            "type": "Click",
+            "id": "Pv.clk2",
+            "target": "${{ person_id }} details",
+            "loc": {
+              "path": "src/get_person_details.sand",
+              "line": 17,
+              "column": 2
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "Pv.page_gen_with_code1",
+            "isBuiltIn": true,
+            "usesPage": true,
+            "functionName": "page_gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "Prompt",
+                  "text": "the person details",
+                  "interpolated": {}
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "person_info"
+              }
+            ],
+            "outputType": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            },
+            "loc": {
+              "path": "src/get_person_details.sand",
+              "line": 19,
+              "column": 2
+            },
+            "hash": "umilcio6ri0k2"
+          },
+          {
+            "type": "Return",
+            "id": "Pv.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "person_info"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_person_details.sand",
+              "line": 21,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_person_details.sand",
+          "line": 10,
+          "column": 0
+        },
+        "hash": "m9sb780docu70"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_prior_cases",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "coin_id",
+            "type": "text"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "WithNewBrowserView",
+            "id": "Rx.win1",
+            "async": true,
+            "body": [
+              {
+                "type": "FunctionCall",
+                "id": "Rx.fc1",
+                "isBuiltIn": false,
+                "usesPage": false,
+                "functionName": "get_from_associated_entities",
+                "args": [
+                  {
+                    "name": "person_info",
+                    "value": {
+                      "type": "VariableRef",
+                      "value": "person_info"
+                    }
+                  },
+                  {
+                    "name": "coin_id",
+                    "value": {
+                      "type": "VariableRef",
+                      "value": "coin_id"
+                    }
+                  }
+                ],
+                "output": [
+                  {
+                    "returnedName": "%%value%%",
+                    "localName": "entities_cases"
+                  }
+                ],
+                "outputType": "table",
+                "loc": {
+                  "path": "src/get_prior_cases.sand",
+                  "line": 5,
+                  "column": 4
+                },
+                "hash": "hd2hjj16lst8m"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 4,
+              "column": 2
+            }
+          },
+          {
+            "type": "WithNewBrowserView",
+            "id": "Rx.win2",
+            "async": true,
+            "body": [
+              {
+                "type": "FunctionCall",
+                "id": "Rx.fc2",
+                "isBuiltIn": false,
+                "usesPage": false,
+                "functionName": "get_from_admin_comments",
+                "args": [
+                  {
+                    "name": "person_info",
+                    "value": {
+                      "type": "VariableRef",
+                      "value": "person_info"
+                    }
+                  }
+                ],
+                "output": [
+                  {
+                    "returnedName": "%%value%%",
+                    "localName": "comments_cases"
+                  }
+                ],
+                "outputType": "table",
+                "loc": {
+                  "path": "src/get_prior_cases.sand",
+                  "line": 9,
+                  "column": 4
+                },
+                "hash": "a84isj0m0hess"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 8,
+              "column": 2
+            }
+          },
+          {
+            "type": "WithNewBrowserView",
+            "id": "Rx.win3",
+            "async": true,
+            "body": [
+              {
+                "type": "FunctionCall",
+                "id": "Rx.fc3",
+                "isBuiltIn": false,
+                "usesPage": false,
+                "functionName": "get_from_birddesk_search",
+                "args": [
+                  {
+                    "name": "person_info",
+                    "value": {
+                      "type": "VariableRef",
+                      "value": "person_info"
+                    }
+                  }
+                ],
+                "output": [
+                  {
+                    "returnedName": "%%value%%",
+                    "localName": "birddesk_cases"
+                  }
+                ],
+                "outputType": "table",
+                "loc": {
+                  "path": "src/get_prior_cases.sand",
+                  "line": 13,
+                  "column": 4
+                },
+                "hash": "tluouhifnt0kc"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 12,
+              "column": 2
+            }
+          },
+          {
+            "type": "TransformTable",
+            "id": "Rx.gtbl1",
+            "instruction": "Combine {{ entities_cases }}, {{ comments_cases }}, and {{ birddesk_cases }} into one table, removing duplicate rows. Keep just case number as a column called \"case_id\".",
+            "variable": "combined_cases",
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 17,
+              "column": 2
+            }
+          },
+          {
+            "type": "Return",
+            "id": "Rx.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "combined_cases"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_prior_cases.sand",
+              "line": 19,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_prior_cases.sand",
+          "line": 2,
+          "column": 0
+        },
+        "hash": "dce63cto39q8c"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_reviews_for_case",
+        "params": [
+          {
+            "name": "case_id",
+            "type": "text"
+          },
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "Fh.nav1",
+            "url": "https://fde-onsite-app.onrender.com/",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 24,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "Fh.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ case_id }}",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 26,
+              "column": 2
+            }
+          },
+          {
+            "type": "GenerateBool",
+            "id": "Fh.gbool1",
+            "assertion": "is there a View case button visible",
+            "variable": "case_exists",
+            "useCode": false,
+            "usePage": true,
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 29,
+              "column": 2
+            }
+          },
+          {
+            "type": "If",
+            "id": "Fh.if2",
+            "condition": {
+              "type": "VariableRef",
+              "value": "case_exists"
+            },
+            "evalStrategy": "boolean",
+            "body": [
+              {
+                "type": "Click",
+                "id": "Fh.clk1",
+                "target": "the View case button",
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 32,
+                  "column": 4
+                }
+              },
+              {
+                "type": "Click",
+                "id": "Fh.clk2",
+                "target": "the View All button in Reviews panel",
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 34,
+                  "column": 4
+                }
+              },
+              {
+                "type": "ExtractText",
+                "id": "Fh.etxt1",
+                "description": "all review IDs (COIN-xxx-xxx or similar format) from the reviews panel",
+                "variable": "review_ids",
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 37,
+                  "column": 4
+                }
+              },
+              {
+                "type": "AssignVariable",
+                "id": "Fh.var1",
+                "variable": "reviews",
+                "inner": {
+                  "type": "ParallelForEachArray",
+                  "id": "Fh.pfor1",
+                  "loopVariable": "rid",
+                  "array": {
+                    "type": "VariableRef",
+                    "value": "review_ids"
+                  },
+                  "outputType": "table",
+                  "body": [
+                    {
+                      "type": "JavaScript",
+                      "id": "Fh.js1",
+                      "code": " rid ",
+                      "variable": "review_id",
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 41,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "Navigate",
+                      "id": "Fh.nav2",
+                      "url": "https://fde-onsite-app.onrender.com/",
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 44,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "SetInputValue",
+                      "id": "Fh.input2",
+                      "target": "the input with placeholder \"Enter query...",
+                      "value": "{{ case_id }}",
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 45,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "Click",
+                      "id": "Fh.clk3",
+                      "target": "the View case button",
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 46,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "Click",
+                      "id": "Fh.clk4",
+                      "target": "the View All button in Reviews panel",
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 47,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "Click",
+                      "id": "Fh.clk5",
+                      "target": "{{ rid }} in the reviews panel",
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 49,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "Generate",
+                      "id": "Fh.gtext1",
+                      "objective": "Summarize the write-up content in 1-2 sentences",
+                      "variable": "summary",
+                      "useCode": false,
+                      "usePage": true,
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 52,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "GenerateBool",
+                      "id": "Fh.gbool2",
+                      "assertion": "does the write-up have specific start and end dates (not \"All time\")",
+                      "variable": "has_clear_dates",
+                      "useCode": false,
+                      "usePage": true,
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 54,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "If",
+                      "id": "Fh.if1",
+                      "condition": {
+                        "type": "VariableRef",
+                        "value": "has_clear_dates"
+                      },
+                      "evalStrategy": "boolean",
+                      "body": [
+                        {
+                          "type": "ExtractText",
+                          "id": "Fh.etxt2",
+                          "description": "the review period start date from the write-up",
+                          "variable": "raw_start",
+                          "loc": {
+                            "path": "src/get_associated_unique_reviews.sand",
+                            "line": 57,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "ExtractText",
+                          "id": "Fh.etxt3",
+                          "description": "the review period end date from the write-up",
+                          "variable": "raw_end",
+                          "loc": {
+                            "path": "src/get_associated_unique_reviews.sand",
+                            "line": 58,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "else": {
+                        "type": "Block",
+                        "id": "Fh.blk1",
+                        "body": [
+                          {
+                            "type": "ExtractText",
+                            "id": "Fh.etxt4",
+                            "description": "the date from \"Submitted at\" in the top right",
+                            "variable": "raw_end",
+                            "loc": {
+                              "path": "src/get_associated_unique_reviews.sand",
+                              "line": 60,
+                              "column": 8
+                            }
+                          },
+                          {
+                            "type": "FunctionCall",
+                            "id": "Fh.fc1",
+                            "isBuiltIn": false,
+                            "usesPage": false,
+                            "functionName": "get_account_created_date",
+                            "args": [
+                              {
+                                "name": "person_info",
+                                "value": {
+                                  "type": "VariableRef",
+                                  "value": "person_info"
+                                }
+                              }
+                            ],
+                            "output": [
+                              {
+                                "returnedName": "%%value%%",
+                                "localName": "raw_start"
+                              }
+                            ],
+                            "outputType": "text",
+                            "loc": {
+                              "path": "src/get_associated_unique_reviews.sand",
+                              "line": 61,
+                              "column": 8
+                            },
+                            "hash": "kg2ckdaikc1ra"
+                          }
+                        ],
+                        "loc": {
+                          "path": "src/get_associated_unique_reviews.sand",
+                          "line": 59,
+                          "column": 13
+                        },
+                        "hash": "qq6bs5dudrbac"
+                      },
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 56,
+                        "column": 6
+                      },
+                      "hash": "1sjpvdmrcq37i"
+                    },
+                    {
+                      "type": "Generate",
+                      "id": "Fh.gtext2",
+                      "objective": "Convert {{ raw_start }} to MM/DD/YYYY format",
+                      "variable": "review_date_start",
+                      "useCode": true,
+                      "usePage": false,
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 65,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "Generate",
+                      "id": "Fh.gtext3",
+                      "objective": "Convert {{ raw_end }} to MM/DD/YYYY format",
+                      "variable": "review_date_end",
+                      "useCode": true,
+                      "usePage": false,
+                      "loc": {
+                        "path": "src/get_associated_unique_reviews.sand",
+                        "line": 66,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 40,
+                    "column": 4
+                  },
+                  "hash": "tvse62cnsiatc"
+                },
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 40,
+                  "column": 4
+                }
+              }
+            ],
+            "else": {
+              "type": "Block",
+              "id": "Fh.blk2",
+              "body": [
+                {
+                  "type": "TransformTable",
+                  "id": "Fh.gtbl1",
+                  "instruction": "Create empty table with columns: review_id, summary, review_date_start, review_date_end",
+                  "variable": "reviews",
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 69,
+                    "column": 4
+                  }
+                }
+              ],
+              "loc": {
+                "path": "src/get_associated_unique_reviews.sand",
+                "line": 68,
+                "column": 9
+              },
+              "hash": "edvsbt4kcfcte"
+            },
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 31,
+              "column": 2
+            },
+            "hash": "26elpnghan2q2"
+          },
+          {
+            "type": "Return",
+            "id": "Fh.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "reviews"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 72,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_associated_unique_reviews.sand",
+          "line": 23,
+          "column": 0
+        },
+        "hash": "ngev2pbmlm8du"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_transactions_for_user",
+        "params": [
+          {
+            "name": "person_info",
+            "type": {
+              "kind": "NamedType",
+              "name": "PersonInfo",
+              "underlying": {
+                "kind": "RecordType",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "text"
+                  },
+                  {
+                    "name": "userName",
+                    "type": "text"
+                  },
+                  {
+                    "name": "dob",
+                    "type": "text"
+                  },
+                  {
+                    "name": "address",
+                    "type": "text"
+                  },
+                  {
+                    "name": "phone",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "Wm.nav1",
+            "url": "https://fde-onsite-app.onrender.com/admin",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 14,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "Wm.clk1",
+            "target": "lookup a user",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 16,
+              "column": 4
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "Wm.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ person_info.userName }}",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 18,
+              "column": 4
+            }
+          },
+          {
+            "type": "Click",
+            "id": "Wm.clk2",
+            "target": "the first view user",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 20,
+              "column": 4
+            }
+          },
+          {
+            "type": "ExtractTable",
+            "id": "Wm.etbl1",
+            "tableDescription": "the transactions table with columns: id, direction, amount, date, address, coin, tx_hash",
+            "variable": "transactions_table",
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 23,
+              "column": 4
+            }
+          },
+          {
+            "type": "FunctionCall",
+            "id": "Wm.fc1",
+            "isBuiltIn": false,
+            "usesPage": false,
+            "functionName": "enrich_transactions_with_risk_scores",
+            "args": [
+              {
+                "name": "transactions_table",
+                "value": {
+                  "type": "VariableRef",
+                  "value": "transactions_table"
+                }
+              },
+              {
+                "name": "username",
+                "value": {
+                  "type": "PropertyAccess",
+                  "base": {
+                    "type": "VariableRef",
+                    "value": "person_info"
+                  },
+                  "property": {
+                    "type": "StringLit",
+                    "value": "userName"
+                  }
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "enriched_table",
+                "localName": "enriched_table"
+              }
+            ],
+            "outputType": {
+              "kind": "RecordType",
+              "fields": [
+                {
+                  "name": "enriched_table",
+                  "type": "table"
+                }
+              ]
+            },
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 26,
+              "column": 4
+            },
+            "hash": "jf0a638170lfs"
+          },
+          {
+            "type": "Return",
+            "id": "Wm.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "enriched_table"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_transactions_for_user.sand",
+              "line": 28,
+              "column": 4
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_transactions_for_user.sand",
+          "line": 13,
+          "column": 0
+        },
+        "hash": "7clnu6hq0gdtm"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "get_typologies_for_review",
+        "params": [
+          {
+            "name": "review_id",
+            "type": "text"
+          }
+        ],
+        "returns": [],
+        "body": [
+          {
+            "type": "Navigate",
+            "id": "GB.nav1",
+            "url": "https://fde-onsite-app.onrender.com/",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 91,
+              "column": 2
+            }
+          },
+          {
+            "type": "SetInputValue",
+            "id": "GB.input1",
+            "target": "the input with placeholder \"Enter query...",
+            "value": "{{ review_id }}",
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 93,
+              "column": 2
+            }
+          },
+          {
+            "type": "GenerateBool",
+            "id": "GB.gbool1",
+            "assertion": "is there a View case button visible",
+            "variable": "case_exists",
+            "useCode": false,
+            "usePage": true,
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 96,
+              "column": 2
+            }
+          },
+          {
+            "type": "If",
+            "id": "GB.if1",
+            "condition": {
+              "type": "VariableRef",
+              "value": "case_exists"
+            },
+            "evalStrategy": "boolean",
+            "body": [
+              {
+                "type": "Click",
+                "id": "GB.clk1",
+                "target": "the View case button",
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 99,
+                  "column": 4
+                }
+              },
+              {
+                "type": "Click",
+                "id": "GB.clk2",
+                "target": "the Alerts panel",
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 100,
+                  "column": 4
+                }
+              },
+              {
+                "type": "FunctionCall",
+                "id": "GB.page_gen_with_code1",
+                "isBuiltIn": true,
+                "usesPage": true,
+                "functionName": "page_gen_with_code",
+                "args": [
+                  {
+                    "name": "prompt",
+                    "value": {
+                      "type": "Prompt",
+                      "text": "the alert typologies",
+                      "interpolated": {}
+                    }
+                  }
+                ],
+                "output": [
+                  {
+                    "returnedName": "%%value%%",
+                    "localName": "typologies"
+                  }
+                ],
+                "outputType": {
+                  "kind": "ListType",
+                  "itemType": {
+                    "kind": "NamedType",
+                    "name": "AlertTypology",
+                    "underlying": {
+                      "kind": "RecordType",
+                      "fields": [
+                        {
+                          "name": "title",
+                          "type": "text"
+                        },
+                        {
+                          "name": "description",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "loc": {
+                  "path": "src/get_associated_unique_reviews.sand",
+                  "line": 101,
+                  "column": 4
+                },
+                "hash": "4fj9kianf4b8e"
+              }
+            ],
+            "else": {
+              "type": "Block",
+              "id": "GB.blk1",
+              "body": [
+                {
+                  "type": "FunctionCall",
+                  "id": "GB.page_gen_with_code2",
+                  "isBuiltIn": true,
+                  "usesPage": true,
+                  "functionName": "page_gen_with_code",
+                  "args": [
+                    {
+                      "name": "prompt",
+                      "value": {
+                        "type": "Prompt",
+                        "text": "return an empty array",
+                        "interpolated": {}
+                      }
+                    }
+                  ],
+                  "output": [
+                    {
+                      "returnedName": "%%value%%",
+                      "localName": "typologies"
+                    }
+                  ],
+                  "outputType": {
+                    "kind": "ListType",
+                    "itemType": {
+                      "kind": "NamedType",
+                      "name": "AlertTypology",
+                      "underlying": {
+                        "kind": "RecordType",
+                        "fields": [
+                          {
+                            "name": "title",
+                            "type": "text"
+                          },
+                          {
+                            "name": "description",
+                            "type": "text"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "loc": {
+                    "path": "src/get_associated_unique_reviews.sand",
+                    "line": 104,
+                    "column": 4
+                  },
+                  "hash": "31p1g2lo62hq6"
+                }
+              ],
+              "loc": {
+                "path": "src/get_associated_unique_reviews.sand",
+                "line": 102,
+                "column": 9
+              },
+              "hash": "6mojf39jfdlea"
+            },
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 98,
+              "column": 2
+            },
+            "hash": "1u6bj5r4oticq"
+          },
+          {
+            "type": "Return",
+            "id": "GB.ret1",
+            "returning": [
+              {
+                "localName": {
+                  "type": "VariableRef",
+                  "value": "typologies"
+                },
+                "returnedName": "%%value%%"
+              }
+            ],
+            "loc": {
+              "path": "src/get_associated_unique_reviews.sand",
+              "line": 107,
+              "column": 2
+            }
+          }
+        ],
+        "loc": {
+          "path": "src/get_associated_unique_reviews.sand",
+          "line": 90,
+          "column": 0
+        },
+        "hash": "bddf0ldgf0c04"
+      },
+      {
+        "type": "FunctionDefinition",
+        "name": "validate_exactly_one_view_case_button",
+        "params": [],
+        "returns": [],
+        "body": [
+          {
+            "type": "FunctionCall",
+            "id": "E2.page_gen_with_code1",
+            "isBuiltIn": true,
+            "usesPage": true,
+            "functionName": "page_gen_with_code",
+            "args": [
+              {
+                "name": "prompt",
+                "value": {
+                  "type": "StringLit",
+                  "value": "There is not exactly one view case button on the page"
+                }
+              }
+            ],
+            "output": [
+              {
+                "returnedName": "%%value%%",
+                "localName": "should_exit"
+              }
+            ],
+            "outputType": "bool",
+            "loc": {
+              "path": "src/validate_exactly_one_view_case_button.sand",
+              "line": 4,
+              "column": 2
+            },
+            "hash": "lpimo9bdvci7u"
+          },
+          {
+            "type": "If",
+            "id": "E2.if1",
+            "condition": {
+              "type": "VariableRef",
+              "value": "should_exit"
+            },
+            "evalStrategy": "boolean",
+            "body": [
+              {
+                "type": "Exit",
+                "id": "E2.exit1",
+                "reason": "\"There is not exactly one view case button on the page\"",
+                "exitStatus": "errored",
+                "loc": {
+                  "path": "src/validate_exactly_one_view_case_button.sand",
+                  "line": 7,
+                  "column": 4
+                }
+              }
+            ],
+            "loc": {
+              "path": "src/validate_exactly_one_view_case_button.sand",
+              "line": 6,
+              "column": 2
+            },
+            "hash": "l8bn61fffrvhc"
+          }
+        ],
+        "usesPage": true,
+        "loc": {
+          "path": "src/validate_exactly_one_view_case_button.sand",
+          "line": 3,
+          "column": 0
+        },
+        "hash": "ijd0k93lccgui"
+      }
+    ],
+    "jsFiles": {
+      "report_interface.tsx-NQ9ilWTGwJo.tsx": "var SAND_BUNDLE = (() =\u003e {\n  var __defProp = Object.defineProperty;\n  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;\n  var __getOwnPropNames = Object.getOwnPropertyNames;\n  var __hasOwnProp = Object.prototype.hasOwnProperty;\n  var __export = (target, all) =\u003e {\n    for (var name in all)\n      __defProp(target, name, { get: all[name], enumerable: true });\n  };\n  var __copyProps = (to, from, except, desc) =\u003e {\n    if (from \u0026\u0026 typeof from === \"object\" || typeof from === \"function\") {\n      for (let key of __getOwnPropNames(from))\n        if (!__hasOwnProp.call(to, key) \u0026\u0026 key !== except)\n          __defProp(to, key, { get: () =\u003e from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n    }\n    return to;\n  };\n  var __toCommonJS = (mod) =\u003e __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\n\n  // src/report_interface.tsx\n  var report_interface_exports = {};\n  __export(report_interface_exports, {\n    ReportInterface: () =\u003e ReportInterface\n  });\n  var safeTable = (data) =\u003e {\n    if (!data) return { headers: [], rows: [] };\n    if (Array.isArray(data)) return { headers: [], rows: [] };\n    const t = data;\n    return {\n      headers: t.headers || [],\n      rows: t.rows || []\n    };\n  };\n  var getCell = (row, headers, column) =\u003e {\n    const idx = headers.findIndex((h) =\u003e h.toLowerCase() === column.toLowerCase());\n    return idx \u003e= 0 ? String(row[idx] ?? \"\") : \"\";\n  };\n  var getCellRaw = (row, headers, column) =\u003e {\n    const idx = headers.findIndex((h) =\u003e h.toLowerCase() === column.toLowerCase());\n    return idx \u003e= 0 ? row[idx] : null;\n  };\n  var extractTypologies = (typologiesData) =\u003e {\n    if (!typologiesData) return [];\n    const data = typologiesData;\n    if (data.type === \"List\" \u0026\u0026 Array.isArray(data.items)) {\n      return data.items.map((item) =\u003e {\n        if (item.type === \"RecordValue\" \u0026\u0026 item.value) {\n          return {\n            title: item.value.title?.value || item.value.title || \"\",\n            description: item.value.description?.value || item.value.description || \"\"\n          };\n        }\n        return { title: \"\", description: \"\" };\n      }).filter((t) =\u003e t.title);\n    }\n    if (Array.isArray(data)) {\n      return data.map((item) =\u003e ({\n        title: item.title?.value || item.title || \"\",\n        description: item.description?.value || item.description || \"\"\n      })).filter((t) =\u003e t.title);\n    }\n    return [];\n  };\n  var formatDate = (date) =\u003e {\n    if (!date) return \"-\";\n    try {\n      return new Date(date).toLocaleDateString(\"en-US\", {\n        month: \"short\",\n        day: \"numeric\",\n        year: \"numeric\"\n      });\n    } catch {\n      return date;\n    }\n  };\n  var emptyPerson = { name: \"\", userName: \"\", dob: \"\", address: \"\", phone: \"\" };\n  function ReportInterface(props) {\n    const safeProps = props || {};\n    const person_info = safeProps.person_info || emptyPerson;\n    const payment_methods = Array.isArray(safeProps.payment_methods) ? safeProps.payment_methods : [];\n    const alert_typologies = Array.isArray(safeProps.alert_typologies) ? safeProps.alert_typologies : [];\n    const alerted_transactions = Array.isArray(safeProps.alerted_transactions) ? safeProps.alerted_transactions : [];\n    const transactions = safeTable(safeProps.transactions_for_user);\n    const blocked = safeTable(safeProps.blocked_transactions_summary);\n    const priorCases = safeTable(safeProps.prior_cases);\n    const reviews = safeTable(safeProps.associated_unique_reviews);\n    const events = safeTable(safeProps.events);\n    const highRiskTransactions = transactions.rows.filter((row) =\u003e {\n      const riskScore = getCell(row, transactions.headers, \"risk_score\").toLowerCase();\n      return riskScore === \"high\";\n    });\n    const mediumRiskTransactions = transactions.rows.filter((row) =\u003e {\n      const riskScore = getCell(row, transactions.headers, \"risk_score\").toLowerCase();\n      return riskScore === \"medium\";\n    });\n    const uniqueCountries = Array.from(new Set(events.rows.map(\n      (row) =\u003e getCell(row, events.headers, \"country\")\n    ).filter(Boolean)));\n    const highRiskCountries = [\"nigeria\", \"russia\", \"north korea\", \"iran\", \"syria\", \"cuba\", \"venezuela\"];\n    const highRiskCountryEvents = events.rows.filter(\n      (row) =\u003e highRiskCountries.includes(getCell(row, events.headers, \"country\").toLowerCase())\n    );\n    const detectedHighRiskCountries = Array.from(new Set(highRiskCountryEvents.map(\n      (row) =\u003e getCell(row, events.headers, \"country\")\n    )));\n    const isNameMatch = (paymentName, personName) =\u003e {\n      if (!paymentName || !personName) return true;\n      const pnLower = paymentName.toLowerCase().trim();\n      const personLower = personName.toLowerCase().trim();\n      const personParts = personLower.split(/\\s+/);\n      const paymentParts = pnLower.split(/\\s+/);\n      const matchCount = personParts.filter(\n        (part) =\u003e paymentParts.some((pp) =\u003e pp === part || part.includes(pp) || pp.includes(part))\n      ).length;\n      return matchCount \u003e= 2 || pnLower.includes(personLower) || personLower.includes(pnLower);\n    };\n    const thirdPartyPayments = payment_methods.filter(\n      (pm) =\u003e !isNameMatch(pm.name, person_info.name)\n    );\n    const detectImpossibleTravel = () =\u003e {\n      const impossibleDays = [];\n      const eventsByDate = {};\n      events.rows.forEach((row) =\u003e {\n        const dateStr = getCell(row, events.headers, \"date\");\n        const country = getCell(row, events.headers, \"country\");\n        if (dateStr \u0026\u0026 country) {\n          const dateOnly = dateStr.split(\" \")[0];\n          if (!eventsByDate[dateOnly]) {\n            eventsByDate[dateOnly] = /* @__PURE__ */ new Set();\n          }\n          eventsByDate[dateOnly].add(country);\n        }\n      });\n      Object.entries(eventsByDate).forEach(([date, countries]) =\u003e {\n        if (countries.size \u003e 1) {\n          impossibleDays.push({ date, countries: Array.from(countries) });\n        }\n      });\n      return impossibleDays;\n    };\n    const impossibleTravelDays = detectImpossibleTravel();\n    const [activeTab, setActiveTab] = React.useState(\"overview\");\n    return /* @__PURE__ */ React.createElement(\"div\", { style: styles.container }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.header }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.headerContent }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.headerLeft }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.logo }, /* @__PURE__ */ React.createElement(\"svg\", { width: \"28\", height: \"28\", viewBox: \"0 0 24 24\", fill: \"none\" }, /* @__PURE__ */ React.createElement(\"path\", { d: \"M12 2L2 7L12 12L22 7L12 2Z\", stroke: \"currentColor\", strokeWidth: \"2\", strokeLinecap: \"round\", strokeLinejoin: \"round\" }), /* @__PURE__ */ React.createElement(\"path\", { d: \"M2 17L12 22L22 17\", stroke: \"currentColor\", strokeWidth: \"2\", strokeLinecap: \"round\", strokeLinejoin: \"round\" }), /* @__PURE__ */ React.createElement(\"path\", { d: \"M2 12L12 17L22 12\", stroke: \"currentColor\", strokeWidth: \"2\", strokeLinecap: \"round\", strokeLinejoin: \"round\" }))), /* @__PURE__ */ React.createElement(\"div\", null, /* @__PURE__ */ React.createElement(\"h1\", { style: styles.headerTitle }, \"Investigation Report\"), /* @__PURE__ */ React.createElement(\"p\", { style: styles.headerSubtitle }, person_info.userName, \" \\u2022 \", person_info.name))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.headerRight }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.alertBadge }, alert_typologies.length, \" Alert Types\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.dateBadge }, (/* @__PURE__ */ new Date()).toLocaleDateString(\"en-US\", { month: \"short\", day: \"numeric\", year: \"numeric\" }))))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.tabBar }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.tabContainer }, [\"overview\", \"transactions\", \"events\", \"reviews\", \"details\"].map((tab) =\u003e /* @__PURE__ */ React.createElement(\n      \"button\",\n      {\n        key: tab,\n        onClick: () =\u003e setActiveTab(tab),\n        style: {\n          ...styles.tab,\n          ...activeTab === tab ? styles.tabActive : {}\n        }\n      },\n      tab.charAt(0).toUpperCase() + tab.slice(1)\n    )))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.main }, activeTab === \"overview\" \u0026\u0026 /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(\"div\", { style: styles.personCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.personAvatar }, (person_info.name || \"U\").split(\" \").map((n) =\u003e n?.[0] || \"\").join(\"\").toUpperCase() || \"U\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.personDetails }, /* @__PURE__ */ React.createElement(\"h2\", { style: styles.personName }, person_info.name), /* @__PURE__ */ React.createElement(\"p\", { style: styles.personUsername }, \"@\", person_info.userName), /* @__PURE__ */ React.createElement(\"div\", { style: styles.personMeta }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.metaItem }, \"DOB: \", person_info.dob), /* @__PURE__ */ React.createElement(\"span\", { style: styles.metaItem }, person_info.address), /* @__PURE__ */ React.createElement(\"span\", { style: styles.metaItem }, person_info.phone)))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statsGridWide }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"Alerted TXs\"), /* @__PURE__ */ React.createElement(\"div\", { style: { ...styles.statValue, color: alerted_transactions.length \u003e 0 ? \"#dc2626\" : \"#16a34a\" } }, alerted_transactions.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, \"Flagged transactions\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"High Risk TXs\"), /* @__PURE__ */ React.createElement(\"div\", { style: { ...styles.statValue, color: highRiskTransactions.length \u003e 0 ? \"#dc2626\" : \"#16a34a\" } }, highRiskTransactions.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, mediumRiskTransactions.length, \" medium risk\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"Blocked TXs\"), /* @__PURE__ */ React.createElement(\"div\", { style: { ...styles.statValue, color: blocked.rows.length \u003e 0 ? \"#dc2626\" : \"#16a34a\" } }, blocked.rows.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, \"Previously blocked\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"Prior Cases\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statValue }, priorCases.rows.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, reviews.rows.length, \" reviews\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"High-Risk Events\"), /* @__PURE__ */ React.createElement(\"div\", { style: { ...styles.statValue, color: highRiskCountryEvents.length \u003e 0 ? \"#dc2626\" : \"#16a34a\" } }, highRiskCountryEvents.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, detectedHighRiskCountries.length \u003e 0 ? detectedHighRiskCountries.join(\", \") : \"No high-risk countries\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"3rd Party Payments\"), /* @__PURE__ */ React.createElement(\"div\", { style: { ...styles.statValue, color: thirdPartyPayments.length \u003e 0 ? \"#dc2626\" : \"#16a34a\" } }, thirdPartyPayments.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, thirdPartyPayments.length \u003e 0 ? thirdPartyPayments.map((p) =\u003e p.name).join(\", \") : \"All names match\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"Impossible Travel\"), /* @__PURE__ */ React.createElement(\"div\", { style: { ...styles.statValue, color: impossibleTravelDays.length \u003e 0 ? \"#dc2626\" : \"#16a34a\" } }, impossibleTravelDays.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, impossibleTravelDays.length \u003e 0 ? \"Multiple countries same day\" : \"No suspicious travel\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.statLabel }, \"Payment Methods\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statValue }, payment_methods.length), /* @__PURE__ */ React.createElement(\"div\", { style: styles.statSubtext }, payment_methods.filter((p) =\u003e p.is_blacklisted).length, \" blacklisted\"))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Alert Typologies\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.typologiesGrid }, alert_typologies.map((typology, index) =\u003e /* @__PURE__ */ React.createElement(\"div\", { key: index, style: styles.typologyCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.typologyIcon }, /* @__PURE__ */ React.createElement(\"svg\", { width: \"20\", height: \"20\", viewBox: \"0 0 24 24\", fill: \"none\" }, /* @__PURE__ */ React.createElement(\"path\", { d: \"M12 9V13M12 17H12.01M5.07 19H18.93C20.47 19 21.42 17.33 20.65 16L13.72 4C12.95 2.67 11.05 2.67 10.28 4L3.35 16C2.58 17.33 3.53 19 5.07 19Z\", stroke: \"currentColor\", strokeWidth: \"2\", strokeLinecap: \"round\", strokeLinejoin: \"round\" }))), /* @__PURE__ */ React.createElement(\"div\", null, /* @__PURE__ */ React.createElement(\"h4\", { style: styles.typologyTitle }, typology.title), /* @__PURE__ */ React.createElement(\"p\", { style: styles.typologyDesc }, typology.description)))))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Payment Methods\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentGrid }, payment_methods.map((pm, index) =\u003e {\n      const isThirdParty = !isNameMatch(pm.name, person_info.name);\n      return /* @__PURE__ */ React.createElement(\"div\", { key: index, style: {\n        ...styles.paymentCard,\n        ...pm.is_blacklisted ? styles.paymentCardBlacklisted : {},\n        ...isThirdParty \u0026\u0026 !pm.is_blacklisted ? styles.paymentCardThirdParty : {}\n      } }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentIcon }, pm.type?.toLowerCase().includes(\"card\") ? \"\\u{1F4B3}\" : pm.type?.toLowerCase().includes(\"bank\") ? \"\\u{1F3E6}\" : pm.type?.toLowerCase().includes(\"wire\") || pm.type?.toLowerCase().includes(\"fedwire\") ? \"\\u{1F50C}\" : \"\\u{1F4B0}\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentInfo }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentName }, pm.name), /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentType }, pm.type, \" \\u2022 \", pm.details), /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentBadges }, pm.is_blacklisted \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.blacklistBadge }, \"BLACKLISTED\"), isThirdParty \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.thirdPartyBadge }, \"THIRD PARTY\"))));\n    }))), blocked.rows.length \u003e 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: { ...styles.sectionTitle, color: \"#dc2626\" } }, \"\\u26A0\\uFE0F Blocked Transactions\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.tableContainer }, /* @__PURE__ */ React.createElement(\"table\", { style: styles.table }, /* @__PURE__ */ React.createElement(\"thead\", null, /* @__PURE__ */ React.createElement(\"tr\", null, blocked.headers.map((header, i) =\u003e /* @__PURE__ */ React.createElement(\"th\", { key: i, style: styles.th }, header)))), /* @__PURE__ */ React.createElement(\"tbody\", null, blocked.rows.map((row, index) =\u003e /* @__PURE__ */ React.createElement(\"tr\", { key: index, style: { backgroundColor: \"#fef2f2\" } }, row.map((cell, i) =\u003e /* @__PURE__ */ React.createElement(\"td\", { key: i, style: styles.td }, String(cell)))))))))), activeTab === \"transactions\" \u0026\u0026 /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Alerted Transactions (\", alerted_transactions.length, \")\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.tableContainer }, /* @__PURE__ */ React.createElement(\"table\", { style: styles.table }, /* @__PURE__ */ React.createElement(\"thead\", null, /* @__PURE__ */ React.createElement(\"tr\", null, /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Transaction ID\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"User ID\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Direction\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Amount\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Date\"))), /* @__PURE__ */ React.createElement(\"tbody\", null, alerted_transactions.map((tx, index) =\u003e /* @__PURE__ */ React.createElement(\"tr\", { key: index, style: index % 2 === 0 ? styles.trEven : styles.trOdd }, /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"code\", { style: styles.code }, tx.transaction_id)), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, tx.user_id), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"span\", { style: {\n      ...styles.directionBadge,\n      backgroundColor: tx.direction?.toLowerCase().includes(\"receive\") ? \"#dcfce7\" : \"#fef3c7\",\n      color: tx.direction?.toLowerCase().includes(\"receive\") ? \"#166534\" : \"#92400e\"\n    } }, tx.direction?.toLowerCase().includes(\"receive\") ? \"\\u2193\" : \"\\u2191\", \" \", tx.direction)), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"strong\", null, tx.amount)), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, formatDate(tx.date)))))))), transactions.rows.length \u003e 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"All User Transactions (\", transactions.rows.length, \")\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.tableContainer }, /* @__PURE__ */ React.createElement(\"table\", { style: styles.table }, /* @__PURE__ */ React.createElement(\"thead\", null, /* @__PURE__ */ React.createElement(\"tr\", null, /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"ID\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Direction\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Amount\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Date\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Address\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Coin\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"TX Hash\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Risk Score\"))), /* @__PURE__ */ React.createElement(\"tbody\", null, transactions.rows.map((row, index) =\u003e {\n      const riskScore = getCell(row, transactions.headers, \"risk_score\").toLowerCase();\n      const isHighRisk = riskScore === \"high\";\n      const isMediumRisk = riskScore === \"medium\";\n      const isLowRisk = riskScore === \"low\";\n      return /* @__PURE__ */ React.createElement(\"tr\", { key: index, style: {\n        ...index % 2 === 0 ? styles.trEven : styles.trOdd,\n        ...isHighRisk ? styles.highRiskRow : {},\n        ...isMediumRisk ? styles.mediumRiskRow : {},\n        ...isLowRisk ? styles.lowRiskRow : {}\n      } }, /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"code\", { style: styles.code }, getCell(row, transactions.headers, \"id\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"span\", { style: {\n        ...styles.directionBadge,\n        backgroundColor: getCell(row, transactions.headers, \"direction\").toLowerCase().includes(\"receive\") ? \"#dcfce7\" : \"#fef3c7\",\n        color: getCell(row, transactions.headers, \"direction\").toLowerCase().includes(\"receive\") ? \"#166534\" : \"#92400e\"\n      } }, getCell(row, transactions.headers, \"direction\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"strong\", null, getCell(row, transactions.headers, \"amount\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, formatDate(getCell(row, transactions.headers, \"date\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"code\", { style: styles.addressCode }, getCell(row, transactions.headers, \"address\") ? getCell(row, transactions.headers, \"address\").slice(0, 16) + \"...\" : \"-\")), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, getCell(row, transactions.headers, \"coin\") \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.coinBadge }, getCell(row, transactions.headers, \"coin\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"code\", { style: styles.addressCode }, getCell(row, transactions.headers, \"tx_hash\") ? getCell(row, transactions.headers, \"tx_hash\").slice(0, 16) + \"...\" : \"-\")), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, isHighRisk \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.riskBadgeHigh }, \"\\u{1F534} HIGH RISK\"), isMediumRisk \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.riskBadgeMedium }, \"\\u{1F7E1} MEDIUM\"), isLowRisk \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.riskBadgeLow }, \"\\u{1F7E2} LOW\"), !riskScore \u0026\u0026 \"-\"));\n    }))))), transactions.rows.length === 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.emptyState }, /* @__PURE__ */ React.createElement(\"p\", null, \"No transaction data available\"))), activeTab === \"events\" \u0026\u0026 /* @__PURE__ */ React.createElement(React.Fragment, null, impossibleTravelDays.length \u003e 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBanner }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerIcon }, \"\\u26A0\\uFE0F\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerContent }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerTitle }, \"Impossible Travel Detected\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerDesc }, \"Multiple countries accessed within the same day - potential account compromise or VPN usage\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.impossibleTravelList }, impossibleTravelDays.map((day, i) =\u003e /* @__PURE__ */ React.createElement(\"div\", { key: i, style: styles.impossibleTravelItem }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.impossibleTravelDate }, formatDate(day.date)), /* @__PURE__ */ React.createElement(\"span\", { style: styles.impossibleTravelArrow }, \"\\u2192\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.impossibleTravelCountries }, day.countries.map((c, j) =\u003e /* @__PURE__ */ React.createElement(\"span\", { key: j, style: {\n      ...styles.impossibleTravelCountry,\n      ...highRiskCountries.includes(c.toLowerCase()) ? { backgroundColor: \"#dc2626\", color: \"#fff\" } : {}\n    } }, c)))))))), highRiskCountryEvents.length \u003e 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerRed }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerIcon }, \"\\u{1F6A8}\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerContent }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerTitle }, \"High-Risk Country Activity\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.alertBannerDesc }, highRiskCountryEvents.length, \" events from high-risk countries: \", detectedHighRiskCountries.join(\", \")))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.sectionHeaderRow }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"User Events (\", events.rows.length, \")\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.sectionSubtext }, uniqueCountries.length, \" unique countries\")), /* @__PURE__ */ React.createElement(\"div\", { style: styles.tableContainer }, /* @__PURE__ */ React.createElement(\"table\", { style: styles.table }, /* @__PURE__ */ React.createElement(\"thead\", null, /* @__PURE__ */ React.createElement(\"tr\", null, /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Date\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Action\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"IP Address\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Country\"))), /* @__PURE__ */ React.createElement(\"tbody\", null, events.rows.map((row, index) =\u003e {\n      const country = getCell(row, events.headers, \"country\");\n      const isHighRiskCountry = highRiskCountries.includes(country.toLowerCase());\n      return /* @__PURE__ */ React.createElement(\"tr\", { key: index, style: {\n        ...index % 2 === 0 ? styles.trEven : styles.trOdd,\n        ...isHighRiskCountry ? { backgroundColor: \"#fef2f2\" } : {}\n      } }, /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, formatDate(getCell(row, events.headers, \"date\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.actionBadge }, getCell(row, events.headers, \"action\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"code\", { style: styles.code }, getCell(row, events.headers, \"ip_address\"))), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"span\", { style: {\n        ...styles.countryBadge,\n        ...isHighRiskCountry ? { backgroundColor: \"#fecaca\", color: \"#991b1b\" } : {}\n      } }, country || \"-\")));\n    })))))), activeTab === \"reviews\" \u0026\u0026 /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Prior Cases (\", priorCases.rows.length, \")\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.casesGrid }, priorCases.rows.map((row, index) =\u003e {\n      const caseId = getCell(row, priorCases.headers, \"case_id\");\n      return /* @__PURE__ */ React.createElement(\"div\", { key: index, style: styles.caseCard }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.caseIcon }, \"\\u{1F4CB}\"), /* @__PURE__ */ React.createElement(\"code\", { style: styles.caseId }, caseId));\n    }))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Associated Reviews (\", reviews.rows.length, \")\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewsList }, reviews.rows.map((row, index) =\u003e {\n      const reviewId = getCell(row, reviews.headers, \"review_id\");\n      const startDate = getCell(row, reviews.headers, \"review_date_start\");\n      const endDate = getCell(row, reviews.headers, \"review_date_end\");\n      const summary = getCell(row, reviews.headers, \"summary\");\n      const typologiesRaw = getCellRaw(row, reviews.headers, \"typologies\");\n      const typologies = extractTypologies(typologiesRaw);\n      return /* @__PURE__ */ React.createElement(\"div\", { key: index, style: styles.reviewCardLarge }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewHeader }, /* @__PURE__ */ React.createElement(\"code\", { style: styles.reviewId }, reviewId), /* @__PURE__ */ React.createElement(\"span\", { style: styles.reviewDates }, startDate, \" \\u2014 \", endDate)), typologies.length \u003e 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewTypologies }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewTypologiesLabel }, \"Alert Typologies:\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewTypologiesGrid }, typologies.map((typ, i) =\u003e /* @__PURE__ */ React.createElement(\"div\", { key: i, style: styles.reviewTypologyChip }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.typologyChipIcon }, \"\\u26A0\\uFE0F\"), /* @__PURE__ */ React.createElement(\"div\", null, /* @__PURE__ */ React.createElement(\"div\", { style: styles.typologyChipTitle }, typ.title), /* @__PURE__ */ React.createElement(\"div\", { style: styles.typologyChipDesc }, typ.description)))))), typologies.length === 0 \u0026\u0026 /* @__PURE__ */ React.createElement(\"div\", { style: styles.noTypologies }, \"No typologies for this review\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewSummarySection }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.reviewSummaryLabel }, \"Summary:\"), /* @__PURE__ */ React.createElement(\"p\", { style: styles.reviewSummary }, summary || \"No summary available\")));\n    })))), activeTab === \"details\" \u0026\u0026 /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Person Details\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.detailsCard }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.detailRow }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailLabel }, \"Full Name\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailValue }, person_info.name)), /* @__PURE__ */ React.createElement(\"div\", { style: styles.detailRow }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailLabel }, \"Username\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailValue }, \"@\", person_info.userName)), /* @__PURE__ */ React.createElement(\"div\", { style: styles.detailRow }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailLabel }, \"Date of Birth\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailValue }, person_info.dob)), /* @__PURE__ */ React.createElement(\"div\", { style: styles.detailRow }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailLabel }, \"Address\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailValue }, person_info.address)), /* @__PURE__ */ React.createElement(\"div\", { style: styles.detailRow }, /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailLabel }, \"Phone\"), /* @__PURE__ */ React.createElement(\"span\", { style: styles.detailValue }, person_info.phone)))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.section }, /* @__PURE__ */ React.createElement(\"h3\", { style: styles.sectionTitle }, \"Payment Methods\"), /* @__PURE__ */ React.createElement(\"div\", { style: styles.tableContainer }, /* @__PURE__ */ React.createElement(\"table\", { style: styles.table }, /* @__PURE__ */ React.createElement(\"thead\", null, /* @__PURE__ */ React.createElement(\"tr\", null, /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Name\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Type\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Details\"), /* @__PURE__ */ React.createElement(\"th\", { style: styles.th }, \"Status\"))), /* @__PURE__ */ React.createElement(\"tbody\", null, payment_methods.map((pm, index) =\u003e {\n      const isThirdParty = !isNameMatch(pm.name, person_info.name);\n      return /* @__PURE__ */ React.createElement(\"tr\", { key: index, style: {\n        ...index % 2 === 0 ? styles.trEven : styles.trOdd,\n        ...pm.is_blacklisted ? { backgroundColor: \"#fef2f2\" } : {},\n        ...isThirdParty \u0026\u0026 !pm.is_blacklisted ? { backgroundColor: \"#fefce8\" } : {}\n      } }, /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, pm.name), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, pm.type), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, pm.details), /* @__PURE__ */ React.createElement(\"td\", { style: styles.td }, /* @__PURE__ */ React.createElement(\"div\", { style: styles.paymentBadges }, pm.is_blacklisted \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.blacklistBadge }, \"BLACKLISTED\"), isThirdParty \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: styles.thirdPartyBadge }, \"THIRD PARTY\"), !pm.is_blacklisted \u0026\u0026 !isThirdParty \u0026\u0026 /* @__PURE__ */ React.createElement(\"span\", { style: { color: \"#16a34a\" } }, \"Active\"))));\n    })))))), /* @__PURE__ */ React.createElement(\"div\", { style: styles.footer }, /* @__PURE__ */ React.createElement(\"p\", { style: styles.footerText }, \"Investigation Report for \", person_info.userName, \" \\u2022 Generated \", (/* @__PURE__ */ new Date()).toLocaleDateString(\"en-US\", { month: \"long\", day: \"numeric\", year: \"numeric\" })))));\n  }\n  var styles = {\n    container: {\n      minHeight: \"100vh\",\n      backgroundColor: \"#f8fafc\",\n      fontFamily: '-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Ubuntu, sans-serif'\n    },\n    header: {\n      background: \"linear-gradient(135deg, #1e293b 0%, #334155 100%)\",\n      padding: \"24px 48px\",\n      borderBottom: \"1px solid #334155\"\n    },\n    headerContent: {\n      maxWidth: \"1400px\",\n      margin: \"0 auto\",\n      display: \"flex\",\n      justifyContent: \"space-between\",\n      alignItems: \"center\"\n    },\n    headerLeft: {\n      display: \"flex\",\n      alignItems: \"center\",\n      gap: \"16px\",\n      color: \"#ffffff\"\n    },\n    logo: {\n      width: \"48px\",\n      height: \"48px\",\n      backgroundColor: \"rgba(255,255,255,0.1)\",\n      borderRadius: \"12px\",\n      display: \"flex\",\n      alignItems: \"center\",\n      justifyContent: \"center\"\n    },\n    headerTitle: {\n      fontSize: \"24px\",\n      fontWeight: 700,\n      margin: 0\n    },\n    headerSubtitle: {\n      fontSize: \"14px\",\n      color: \"#94a3b8\",\n      margin: \"4px 0 0 0\"\n    },\n    headerRight: {\n      display: \"flex\",\n      gap: \"12px\"\n    },\n    alertBadge: {\n      backgroundColor: \"#fef3c7\",\n      color: \"#92400e\",\n      padding: \"8px 16px\",\n      borderRadius: \"8px\",\n      fontSize: \"14px\",\n      fontWeight: 600\n    },\n    dateBadge: {\n      backgroundColor: \"rgba(255,255,255,0.1)\",\n      color: \"#ffffff\",\n      padding: \"8px 16px\",\n      borderRadius: \"8px\",\n      fontSize: \"14px\"\n    },\n    tabBar: {\n      backgroundColor: \"#ffffff\",\n      borderBottom: \"1px solid #e2e8f0\",\n      padding: \"0 48px\"\n    },\n    tabContainer: {\n      maxWidth: \"1400px\",\n      margin: \"0 auto\",\n      display: \"flex\",\n      gap: \"8px\"\n    },\n    tab: {\n      padding: \"16px 24px\",\n      fontSize: \"14px\",\n      fontWeight: 500,\n      color: \"#64748b\",\n      backgroundColor: \"transparent\",\n      border: \"none\",\n      borderBottom: \"2px solid transparent\",\n      cursor: \"pointer\"\n    },\n    tabActive: {\n      color: \"#1e293b\",\n      borderBottomColor: \"#3b82f6\"\n    },\n    main: {\n      maxWidth: \"1400px\",\n      margin: \"0 auto\",\n      padding: \"32px 48px\"\n    },\n    personCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"16px\",\n      padding: \"24px\",\n      display: \"flex\",\n      alignItems: \"center\",\n      gap: \"24px\",\n      marginBottom: \"24px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.1)\"\n    },\n    personAvatar: {\n      width: \"80px\",\n      height: \"80px\",\n      borderRadius: \"50%\",\n      backgroundColor: \"#3b82f6\",\n      color: \"#ffffff\",\n      display: \"flex\",\n      alignItems: \"center\",\n      justifyContent: \"center\",\n      fontSize: \"28px\",\n      fontWeight: 700\n    },\n    personDetails: {\n      flex: 1\n    },\n    personName: {\n      fontSize: \"24px\",\n      fontWeight: 700,\n      color: \"#1e293b\",\n      margin: 0\n    },\n    personUsername: {\n      fontSize: \"16px\",\n      color: \"#64748b\",\n      margin: \"4px 0 12px 0\"\n    },\n    personMeta: {\n      display: \"flex\",\n      gap: \"24px\",\n      flexWrap: \"wrap\"\n    },\n    metaItem: {\n      fontSize: \"14px\",\n      color: \"#475569\"\n    },\n    statsGrid: {\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(6, 1fr)\",\n      gap: \"16px\",\n      marginBottom: \"32px\"\n    },\n    statsGridWide: {\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(4, 1fr)\",\n      gap: \"16px\",\n      marginBottom: \"32px\"\n    },\n    statCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      padding: \"20px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\"\n    },\n    statLabel: {\n      fontSize: \"12px\",\n      fontWeight: 600,\n      color: \"#64748b\",\n      textTransform: \"uppercase\",\n      letterSpacing: \"0.5px\"\n    },\n    statValue: {\n      fontSize: \"28px\",\n      fontWeight: 700,\n      color: \"#1e293b\",\n      margin: \"4px 0\"\n    },\n    statSubtext: {\n      fontSize: \"12px\",\n      color: \"#94a3b8\"\n    },\n    section: {\n      marginBottom: \"32px\"\n    },\n    sectionTitle: {\n      fontSize: \"18px\",\n      fontWeight: 600,\n      color: \"#1e293b\",\n      margin: \"0 0 16px 0\"\n    },\n    sectionSubtext: {\n      fontSize: \"13px\",\n      color: \"#64748b\",\n      fontWeight: 500\n    },\n    sectionHeaderRow: {\n      display: \"flex\",\n      justifyContent: \"space-between\",\n      alignItems: \"center\",\n      marginBottom: \"16px\"\n    },\n    typologiesGrid: {\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(2, 1fr)\",\n      gap: \"16px\"\n    },\n    typologyCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      padding: \"20px\",\n      display: \"flex\",\n      gap: \"16px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    typologyIcon: {\n      width: \"40px\",\n      height: \"40px\",\n      backgroundColor: \"#fef3c7\",\n      borderRadius: \"10px\",\n      display: \"flex\",\n      alignItems: \"center\",\n      justifyContent: \"center\",\n      color: \"#d97706\",\n      flexShrink: 0\n    },\n    typologyTitle: {\n      fontSize: \"15px\",\n      fontWeight: 600,\n      color: \"#1e293b\",\n      margin: \"0 0 6px 0\"\n    },\n    typologyDesc: {\n      fontSize: \"14px\",\n      color: \"#64748b\",\n      margin: 0,\n      lineHeight: 1.5\n    },\n    paymentGrid: {\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(2, 1fr)\",\n      gap: \"16px\"\n    },\n    paymentCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      padding: \"16px\",\n      display: \"flex\",\n      alignItems: \"center\",\n      gap: \"12px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    paymentCardBlacklisted: {\n      backgroundColor: \"#fef2f2\",\n      border: \"1px solid #fecaca\"\n    },\n    paymentCardThirdParty: {\n      backgroundColor: \"#fefce8\",\n      border: \"1px solid #fde047\"\n    },\n    paymentIcon: {\n      fontSize: \"24px\"\n    },\n    paymentInfo: {\n      flex: 1\n    },\n    paymentName: {\n      fontSize: \"14px\",\n      fontWeight: 600,\n      color: \"#1e293b\"\n    },\n    paymentType: {\n      fontSize: \"12px\",\n      color: \"#64748b\",\n      marginTop: \"2px\"\n    },\n    paymentBadges: {\n      display: \"flex\",\n      gap: \"6px\",\n      marginTop: \"6px\",\n      flexWrap: \"wrap\"\n    },\n    blacklistBadge: {\n      display: \"inline-block\",\n      backgroundColor: \"#dc2626\",\n      color: \"#ffffff\",\n      fontSize: \"10px\",\n      fontWeight: 700,\n      padding: \"2px 6px\",\n      borderRadius: \"4px\"\n    },\n    thirdPartyBadge: {\n      display: \"inline-block\",\n      backgroundColor: \"#ca8a04\",\n      color: \"#ffffff\",\n      fontSize: \"10px\",\n      fontWeight: 700,\n      padding: \"2px 6px\",\n      borderRadius: \"4px\"\n    },\n    tableContainer: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      overflow: \"hidden\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    table: {\n      width: \"100%\",\n      borderCollapse: \"collapse\"\n    },\n    th: {\n      textAlign: \"left\",\n      padding: \"14px 16px\",\n      fontSize: \"12px\",\n      fontWeight: 600,\n      color: \"#64748b\",\n      textTransform: \"uppercase\",\n      letterSpacing: \"0.5px\",\n      backgroundColor: \"#f8fafc\",\n      borderBottom: \"1px solid #e2e8f0\"\n    },\n    td: {\n      padding: \"14px 16px\",\n      fontSize: \"14px\",\n      color: \"#334155\",\n      borderBottom: \"1px solid #f1f5f9\"\n    },\n    trEven: {\n      backgroundColor: \"#ffffff\"\n    },\n    trOdd: {\n      backgroundColor: \"#f8fafc\"\n    },\n    code: {\n      fontFamily: '\"SF Mono\", \"Fira Code\", monospace',\n      fontSize: \"12px\",\n      backgroundColor: \"#f1f5f9\",\n      padding: \"4px 8px\",\n      borderRadius: \"6px\",\n      color: \"#6366f1\"\n    },\n    directionBadge: {\n      display: \"inline-block\",\n      padding: \"4px 10px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 500\n    },\n    coinBadge: {\n      display: \"inline-block\",\n      backgroundColor: \"#e0e7ff\",\n      color: \"#4338ca\",\n      padding: \"4px 8px\",\n      borderRadius: \"6px\",\n      fontSize: \"11px\",\n      fontWeight: 600\n    },\n    addressCode: {\n      fontFamily: '\"SF Mono\", \"Fira Code\", monospace',\n      fontSize: \"11px\",\n      color: \"#64748b\"\n    },\n    riskBadge: {\n      display: \"inline-block\",\n      padding: \"4px 10px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 600,\n      textTransform: \"uppercase\"\n    },\n    highRiskRow: {\n      backgroundColor: \"#fef2f2\",\n      borderLeft: \"4px solid #dc2626\"\n    },\n    mediumRiskRow: {\n      backgroundColor: \"#fffbeb\",\n      borderLeft: \"4px solid #f59e0b\"\n    },\n    lowRiskRow: {\n      backgroundColor: \"#f0fdf4\",\n      borderLeft: \"4px solid #16a34a\"\n    },\n    riskBadgeHigh: {\n      display: \"inline-flex\",\n      alignItems: \"center\",\n      gap: \"4px\",\n      padding: \"6px 12px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 700,\n      backgroundColor: \"#dc2626\",\n      color: \"#ffffff\",\n      letterSpacing: \"0.5px\"\n    },\n    riskBadgeMedium: {\n      display: \"inline-flex\",\n      alignItems: \"center\",\n      gap: \"4px\",\n      padding: \"6px 12px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 700,\n      backgroundColor: \"#f59e0b\",\n      color: \"#ffffff\",\n      letterSpacing: \"0.5px\"\n    },\n    riskBadgeLow: {\n      display: \"inline-flex\",\n      alignItems: \"center\",\n      gap: \"4px\",\n      padding: \"6px 12px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 600,\n      backgroundColor: \"#16a34a\",\n      color: \"#ffffff\",\n      letterSpacing: \"0.5px\"\n    },\n    actionBadge: {\n      display: \"inline-block\",\n      backgroundColor: \"#f1f5f9\",\n      color: \"#475569\",\n      padding: \"4px 10px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 500\n    },\n    countryList: {\n      display: \"flex\",\n      gap: \"8px\",\n      flexWrap: \"wrap\"\n    },\n    countryBadge: {\n      display: \"inline-block\",\n      backgroundColor: \"#e0f2fe\",\n      color: \"#0369a1\",\n      padding: \"4px 10px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 500\n    },\n    casesGrid: {\n      display: \"flex\",\n      flexWrap: \"wrap\",\n      gap: \"12px\"\n    },\n    caseCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"8px\",\n      padding: \"12px 16px\",\n      display: \"flex\",\n      alignItems: \"center\",\n      gap: \"8px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    caseIcon: {\n      fontSize: \"16px\"\n    },\n    caseId: {\n      fontFamily: '\"SF Mono\", \"Fira Code\", monospace',\n      fontSize: \"13px\",\n      color: \"#6366f1\"\n    },\n    reviewsGrid: {\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(2, 1fr)\",\n      gap: \"16px\"\n    },\n    reviewsList: {\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"20px\"\n    },\n    reviewCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      padding: \"20px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    reviewCardLarge: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      padding: \"24px\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    reviewHeader: {\n      display: \"flex\",\n      justifyContent: \"space-between\",\n      alignItems: \"center\",\n      marginBottom: \"16px\",\n      paddingBottom: \"12px\",\n      borderBottom: \"1px solid #e2e8f0\"\n    },\n    reviewId: {\n      fontFamily: '\"SF Mono\", \"Fira Code\", monospace',\n      fontSize: \"14px\",\n      backgroundColor: \"#f1f5f9\",\n      padding: \"6px 12px\",\n      borderRadius: \"6px\",\n      color: \"#6366f1\",\n      fontWeight: 600\n    },\n    reviewDates: {\n      fontSize: \"13px\",\n      color: \"#64748b\",\n      fontWeight: 500\n    },\n    reviewTypologies: {\n      marginBottom: \"16px\"\n    },\n    reviewTypologiesLabel: {\n      fontSize: \"12px\",\n      fontWeight: 600,\n      color: \"#64748b\",\n      textTransform: \"uppercase\",\n      letterSpacing: \"0.5px\",\n      marginBottom: \"10px\"\n    },\n    reviewTypologiesGrid: {\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"10px\"\n    },\n    reviewTypologyChip: {\n      display: \"flex\",\n      alignItems: \"flex-start\",\n      gap: \"10px\",\n      backgroundColor: \"#fef3c7\",\n      padding: \"12px\",\n      borderRadius: \"8px\",\n      border: \"1px solid #fcd34d\"\n    },\n    typologyChipIcon: {\n      fontSize: \"16px\",\n      flexShrink: 0\n    },\n    typologyChipTitle: {\n      fontSize: \"13px\",\n      fontWeight: 600,\n      color: \"#92400e\",\n      marginBottom: \"4px\"\n    },\n    typologyChipDesc: {\n      fontSize: \"12px\",\n      color: \"#78350f\",\n      lineHeight: 1.4\n    },\n    noTypologies: {\n      fontSize: \"13px\",\n      color: \"#94a3b8\",\n      fontStyle: \"italic\",\n      marginBottom: \"16px\"\n    },\n    reviewSummarySection: {\n      marginTop: \"16px\",\n      paddingTop: \"16px\",\n      borderTop: \"1px solid #e2e8f0\"\n    },\n    reviewSummaryLabel: {\n      fontSize: \"12px\",\n      fontWeight: 600,\n      color: \"#64748b\",\n      textTransform: \"uppercase\",\n      letterSpacing: \"0.5px\",\n      marginBottom: \"8px\"\n    },\n    reviewSummary: {\n      fontSize: \"14px\",\n      color: \"#475569\",\n      margin: 0,\n      lineHeight: 1.6\n    },\n    detailsCard: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      overflow: \"hidden\",\n      boxShadow: \"0 1px 3px rgba(0,0,0,0.08)\",\n      border: \"1px solid #e2e8f0\"\n    },\n    detailRow: {\n      display: \"flex\",\n      padding: \"16px 20px\",\n      borderBottom: \"1px solid #f1f5f9\"\n    },\n    detailLabel: {\n      width: \"160px\",\n      fontSize: \"14px\",\n      fontWeight: 500,\n      color: \"#64748b\"\n    },\n    detailValue: {\n      flex: 1,\n      fontSize: \"14px\",\n      color: \"#1e293b\"\n    },\n    emptyState: {\n      backgroundColor: \"#ffffff\",\n      borderRadius: \"12px\",\n      padding: \"40px\",\n      textAlign: \"center\",\n      color: \"#64748b\"\n    },\n    alertBanner: {\n      backgroundColor: \"#fef3c7\",\n      border: \"2px solid #f59e0b\",\n      borderRadius: \"12px\",\n      padding: \"20px\",\n      marginBottom: \"24px\",\n      display: \"flex\",\n      gap: \"16px\",\n      alignItems: \"flex-start\"\n    },\n    alertBannerRed: {\n      backgroundColor: \"#fef2f2\",\n      border: \"2px solid #dc2626\",\n      borderRadius: \"12px\",\n      padding: \"20px\",\n      marginBottom: \"24px\",\n      display: \"flex\",\n      gap: \"16px\",\n      alignItems: \"flex-start\"\n    },\n    alertBannerIcon: {\n      fontSize: \"28px\",\n      flexShrink: 0\n    },\n    alertBannerContent: {\n      flex: 1\n    },\n    alertBannerTitle: {\n      fontSize: \"16px\",\n      fontWeight: 700,\n      color: \"#1e293b\",\n      marginBottom: \"4px\"\n    },\n    alertBannerDesc: {\n      fontSize: \"14px\",\n      color: \"#475569\",\n      marginBottom: \"12px\"\n    },\n    impossibleTravelList: {\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"8px\"\n    },\n    impossibleTravelItem: {\n      display: \"flex\",\n      alignItems: \"center\",\n      gap: \"12px\",\n      backgroundColor: \"rgba(255,255,255,0.7)\",\n      padding: \"10px 14px\",\n      borderRadius: \"8px\"\n    },\n    impossibleTravelDate: {\n      fontSize: \"13px\",\n      fontWeight: 600,\n      color: \"#1e293b\",\n      minWidth: \"100px\"\n    },\n    impossibleTravelArrow: {\n      fontSize: \"16px\",\n      color: \"#94a3b8\"\n    },\n    impossibleTravelCountries: {\n      display: \"flex\",\n      gap: \"8px\",\n      flexWrap: \"wrap\"\n    },\n    impossibleTravelCountry: {\n      display: \"inline-block\",\n      backgroundColor: \"#e2e8f0\",\n      color: \"#334155\",\n      padding: \"4px 10px\",\n      borderRadius: \"6px\",\n      fontSize: \"12px\",\n      fontWeight: 600\n    },\n    footer: {\n      textAlign: \"center\",\n      paddingTop: \"32px\",\n      borderTop: \"1px solid #e2e8f0\",\n      marginTop: \"16px\"\n    },\n    footerText: {\n      fontSize: \"13px\",\n      color: \"#94a3b8\"\n    }\n  };\n  return __toCommonJS(report_interface_exports);\n})();\n"
+    },
+    "hash": "t6ja6bie5s6ag"
+  }
+}

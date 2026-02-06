@@ -1,0 +1,66 @@
+---
+description: Async blocks for concurrency with dependency awareness and shared scope. Use to parallelize independent work and reduce wall time; avoid when strict sequencing is required.
+globs:
+alwaysApply: true
+---
+
+# Async
+
+Use `async` to run a non-blocking block. Independent `async` blocks can run concurrently. If there are variable dependencies between blocks, they will run in order to respect those dependencies. Like `if` and `open`, variables created inside `async` block are available afterwards.
+
+## Syntax
+
+```sand
+async {
+  navigate "..."
+  extract_text `the page title` -> @title
+}
+
+async {
+  someFnCall() -> { output: @output }
+}
+
+// @output and @title are available here
+```
+
+## Behavior
+
+- Non-blocking: independent `async` blocks may run in parallel.
+- Dependency-aware: if a later block reads variables from an earlier one, it waits.
+- No new variable scope: variables created inside are available after the block.
+
+## Examples
+
+```sand
+fn gather_two_pages(@url_a: text, @url_b: text) -> { title_a: text, title_b: text } {
+  async {
+    navigate `@url_a`
+    extract_text `the page title` -> @title_a
+  }
+
+  async {
+    navigate `@url_b`
+    extract_text `the page title` -> @title_b
+  }
+
+  return { title_a: @title_a, title_b: @title_b }
+}
+```
+
+```sand
+// If a later async needs an earlier variable, it will wait.
+async {
+  someFnCall() -> { output: @output }
+}
+
+// Even though this is marked as async, it still runs after @output is ready
+async {
+  gen_text `use @output to compute something` -> @result
+}
+```
+
+## Guidance
+
+- Use `async` for independent work units (separate navigations or helper calls) to reduce wall time.
+- Keep blocks focused and minimize shared state between them.
+

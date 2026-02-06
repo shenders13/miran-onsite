@@ -1,0 +1,77 @@
+module MiranAhmedWorkTrial
+
+type Transaction {
+  id: text,
+  direction: text,
+  amount: text,
+  date: text,
+  address: text,
+  coin: text,
+  tx_hash: text,
+  risk_score: text,
+}
+
+fn get_transactions_for_user(@person_info: PersonInfo) -> table {
+    navigate `https://fde-onsite-app.onrender.com/admin`
+
+    click `lookup a user`
+
+    set_input `the input with placeholder "Enter query..."` to `@person_info.userName`
+
+    click `the first view user`
+
+    // Extract transactions table
+    extract_table `the transactions table with columns: id, direction, amount, date, address, coin, tx_hash` -> @transactions_table
+
+    // Enrich transactions with risk scores
+    enrich_transactions_with_risk_scores(transactions_table=@transactions_table, username=@person_info.userName) -> { @enriched_table }
+
+    return @enriched_table
+}
+
+fn enrich_transactions_with_risk_scores(@transactions_table: table, @username: text) -> { enriched_table: table } {
+    // Group transactions by coin and direction (only those with addresses)
+    gen_table `From @transactions_table, create a table with unique combinations of coin and direction 
+        where address is not empty. 
+        Columns should be: coin, direction, addresses (comma-separated list of all addresses for that combo), batch_name (format: "COIN Direction @username" e.g. "LTC receive @username")` -> @batch_groups
+
+    // Get risk scores for each batch group
+    pfor @group in @batch_groups {
+        get_batch_risk_scores(
+            coin=@group["coin"], 
+            direction=@group["direction"], 
+            addresses=@group["addresses"], 
+            batch_name=@group["batch_name"]
+        ) -> { @address_risks }
+    } -> @all_risks_table
+
+    // Merge risk scores back into transactions
+    gen_table `Take @transactions_table and for each row, look up its address in @all_risks_table to find the matching risk_score (use the address_risks column which contains the risk table data). 
+        If address is empty or not found, set risk_score to empty string.
+        Return table with columns: id, direction, amount, date, address, coin, tx_hash, risk_score` -> @enriched_table
+
+    return { enriched_table: @enriched_table }
+}
+
+fn get_batch_risk_scores(@coin: text, @direction: text, @addresses: text, @batch_name: text) -> { address_risks: table } {
+    navigate `https://fde-onsite-app.onrender.com/chain-tracer/batch-risk/new`
+
+    // Capitalize direction for dropdown (e.g., "send" -> "Send")
+    gen_text_with_code `Capitalize the first letter of @direction` -> @direction_capitalized
+
+    // Fill in the form
+    set_dropdown `the network field` to `@coin`
+    set_dropdown `the direction field` to `@direction_capitalized`
+    set_input `the batch name field` to `@batch_name`
+    set_input `the addresses field` to `@addresses`
+
+    click `the create button`
+
+    // Extract the risk scores table (may have duplicate addresses)
+    extract_table `the table with addresses and risk scores` -> @risk_table
+
+    // Dedupe - keep only the first row for each unique address
+    gen_table `From @risk_table, keep only the first row for each unique address. Columns: address, risk_score` -> @deduped_risk_table
+
+    return { address_risks: @deduped_risk_table }
+}

@@ -1,0 +1,52 @@
+---
+description: Render just-in-time UIs via React. Define a TSX component, bind with react returning interface, then render and navigate. Use for dashboards/visualizations; avoid when a simple non-React UI or no UI is needed.
+globs:
+alwaysApply: true
+---
+
+# React Interface
+
+Sand supports creating just-in-time generated UI using previously created data together with React. 
+
+First, you need to create a React component in a TSX file. 
+
+```tsx
+// Inside ./ExampleDashboard.tsx
+// You can import other components from other files
+import { Table } from "./ExampleDashboard/Table.tsx"
+
+// This is the main component, and it must be exported
+export function ExampleDashboard(props: { title: string, table: { headers: string[], rows: unknown[][] } }) {
+  return <div className="p-10">
+     <Heading title={props.title} />
+     <Table data={props.table} />
+    </div>
+}
+
+// Declaring a helper component that you can use in your main component in the same file
+function Heading(props: { title: string }) {
+  // Tailwind classes are natively supported, and is the preferred way to style your components
+  // If tailwind classes are not used, it's recommended to use inline styles
+  return <h1 className="text-3xl font-bold">{props.title}</h1>
+}
+```
+
+Then, declare an external binding to this component using `react` top level declaration.
+
+```sand
+react example_dashboard(@title: text, @table: table) -> interface // This declaration must always return an interface type (note, here `interface` means UI, not programming interface)
+  from "./ExampleDashboard.tsx" "ExampleDashboard" // the path is the relative path to the TSX file from the Sand file. The name is the name of the entry component function in the that file.
+```
+
+Then, you can use the React component in a Sand function.
+
+```sand
+fn main() {
+  gen_text `"hello world"` -> @title
+  gen_table `create a table with 3 rows and 3 columns` -> @table
+  // You have to use the `render` statement to generate the interface
+  render example_dashboard(title=@title, table=@table) -> @example_dashboard_interface
+  // Visit the generated UI in a browser
+  navigate `@example_dashboard_interface`
+}
+```

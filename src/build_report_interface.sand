@@ -1,0 +1,42 @@
+module MiranAhmedWorkTrial
+
+// Builds the comprehensive investigation report interface v12
+fn build_report_interface(
+  @person_info: PersonInfo,
+  @payment_methods: []PaymentMethod,
+  @transactions_for_user: table,
+  @blocked_transactions_summary: table,
+  @prior_cases: table,
+  @associated_unique_reviews: table,
+  @events: table,
+  @alert_typologies: []AlertTypology,
+  @alerted_transactions: []AlertedTransaction
+) -> interface {
+  
+  render report_interface(
+    person_info=@person_info,
+    payment_methods=@payment_methods,
+    transactions_for_user=@transactions_for_user,
+    blocked_transactions_summary=@blocked_transactions_summary,
+    prior_cases=@prior_cases,
+    associated_unique_reviews=@associated_unique_reviews,
+    events=@events,
+    alert_typologies=@alert_typologies,
+    alerted_transactions=@alerted_transactions
+  ) -> @report_interface
+
+  return @report_interface
+}
+
+react report_interface(
+  @person_info: PersonInfo,
+  @payment_methods: []PaymentMethod,
+  @transactions_for_user: table,
+  @blocked_transactions_summary: table,
+  @prior_cases: table,
+  @associated_unique_reviews: table,
+  @events: table,
+  @alert_typologies: []AlertTypology,
+  @alerted_transactions: []AlertedTransaction
+) -> interface
+  from "./report_interface.tsx" "ReportInterface"

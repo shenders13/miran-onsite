@@ -1,0 +1,64 @@
+---
+description: Working with table type: generating (LLM/code), extracting from pages, mapping with pfor, and composing loop output tables. Use for structured data workflows; avoid for scalar/text-only tasks.
+globs:
+alwaysApply: true
+---
+
+# Table
+
+Table is one of the core primitive types in Sand. You can create a table using either 
+`gen_table`, `extract_table` or `js_table`. 
+
+You can generate a table with prompt like so:
+```sand 
+gen_table `Create an example table with following columns: 'Name', 'Age', 'City'.` -> @people_table
+```
+
+You can also create the above table deterministically using js_table:
+```sand
+js_table %{
+  return {
+    headers: ['Name', 'Age', 'City'],
+    rows: [],
+  }
+} -> @empty_table
+```
+
+If you are on a webpage with html tables, you can extract the table using extract_table:
+```sand
+navigate "sheets.google.com/exampleSheetId/edit#gid=0"
+extract_table `The spreadsheet named 'Hiring List'` -> @people_table
+```
+
+Generate table can also reference previous variables to generate the table. Underneath
+the hood, generate table will generate a javascript code to create the output table.
+
+```sand
+fn get_recent_transactions(@account_id: text) {
+  navigate "bank.com/accounts/@account_id"
+  extract_table `The all transactions table` -> @all_transactions
+  gen_text_with_code `30 days ago from today` -> @date_30_days_ago
+  gen_table `The recent transactions in @all_transactions that are newer than @date_30_days_ago` -> @transactions_newer_than_30_days
+}
+```
+
+It's common to want to loop/map over tables rows in parallel and gather additional information with each row.
+You can do this with the `pfor` loop. 
+
+Inside each iteration, you can access the current row of the table with `@row` (this would be a `record` type)
+and access the cell value with `@row["column_name"]`.
+
+```sand
+pfor @row in @recent_transactions {
+  navigate "bank.com/accounts/123/@row["Transaction ID"]"
+  // We look at the transaction page to pull out additional information
+  extract_text `the outgoing transaction amount` -> @outgoing_amount
+  extract_text `the country of the recipient` -> @recipient_country
+  // We use gen_bool_with_code because we are doing math
+  gen_bool_with_code `The @outgoing_amount amount is greater than $1000` -> @is_large_transaction
+  // We use gen_bool because the country text can come in many forms, so it's better to use llm to judge the answer
+  gen_bool `The @recipient_country country is outside the United States` -> @is_international_recipient
+} -> @transaction_summary_table 
+``` 
+
+You notice that we can assign the entire loop block into an output variable called `@transaction_summary_table`. We call this the "loop table". The loop table is made up of all the output variables of each loop iteration. So in this case, each row of the loop table will have columns: "outgoing_amount", "recipient_country", "is_large_transaction", "is_international_recipient". 

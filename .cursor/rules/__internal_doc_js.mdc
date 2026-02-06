@@ -1,0 +1,95 @@
+---
+description: Using JS in Sand: js/js_text/js_bool/js_table, referencing variables, page_script for in-page execution, and fetch guidance. Use for deterministic transforms, DOM manipulation, and API calls; prefer gen_* when prompts suffice.
+globs:
+alwaysApply: true
+---
+
+# Javascript 
+
+Javascript is a first class citizen in Sand. You can use it to generate text, tables, bools, and json. Each js block is executed in a javascript sandbox, so state is not shared between js blocks.
+
+You can use js block to declare static/fixture values that you want to use in the rest of the program.
+```sand
+// js is the most general js primitive, it returns any json-compatible value
+js %{ { name: 'John', age: 30 } }% -> @my_json // This will be casted to sand `json` type
+
+// We also have type-specific js blocks in form of js_text, js_bool, and js_table
+js_text %{ return "some text" }% -> @my_text
+// expression implicit return style
+js_text %{ "some text" }% -> @my_text
+js_bool %{ true }% -> @my_bool // This will be casted to Sand's `bool` type
+
+// For js_table You must return a valid table structure in the form of { headers: string[], rows: any[][] }
+// We leave numbers as strings (text) in Sand because LLMs can parse strings, so we don't need to convert them back and forth.
+js_table %{ { headers: ['Name', 'Age'], rows: [['John', "30"], ['Jane', "25"]] } }% -> @my_table // This will be casted to sand `table` type
+```
+
+You can reference variables from previous steps to use inside js block.
+
+```sand
+gen_table `Create an example table with 3 rows and following columns: 'Name', 'Age', 'City'.` -> @people_table
+
+js_table %{ 
+  // Filter the table to only include rows where age > 20
+  const filteredRows = people_table.rows.filter(row => {
+    const ageIndex = people_table.headers.indexOf('Age');
+    return parseInt(row[ageIndex]) > 20;
+  });
+
+  return {
+    headers: people_table.headers,
+    rows: filteredRows
+  };
+} -> @filtered_table
+```
+
+Though it's still preferd to use just gen_table to do the filtering over JS.
+
+```sand
+gen_table `@people_table keeping only rows where Age is greater than 20` -> @filtered_table_perfered
+```
+
+# Running JS in the current browser page
+
+You can also run JS in the current browser page using `page_script` statement.
+
+```sand
+page_script %{ 
+// Remove all elements except the table with id "transactions-table"
+document.querySelectorAll('body *').forEach(element => {
+  if (element.id !== 'transactions-table' && !element.closest('#transactions-table')) {
+    element.remove();
+  }
+});
+ }%
+```
+
+Page script can also reference outside variables.
+
+```sand
+gen_text `"hello"` -> @hello_text
+page_script %{ 
+  // Inside the JS, you reference the variable without the '@' prefix
+   console.log(hello_text);
+ }%
+```
+
+Page script can also return a value.
+
+```sand
+// Counts the number of button elements on the page
+page_script %{ 
+  return document.querySelectorAll('button').length;
+ }% -> @button_count
+```
+
+## API requests via JS + fetch
+Both page script and js block can make API requests via JS fetch. The main difference is that:
+- page script is run inside the current browser page, so it can receive CORS restrictions if the request is made to a different domain.
+- js block is run in a separate javascript sandbox on the server, so it does not have CORS restrictions. (Note, we currently enforce domain whitelisting for outbound traffic inside jS blocks, so you might get "Fetch failed" error if you try to fetch from a domain that is not whitelisted yet. Contact our engineers if you need to fetch from a domain that is not whitelisted yet.)
+
+```sand
+page_script %{
+  return fetch('https://api.example.com/data').then(response => response.json());
+ }% -> @data // json type
+```

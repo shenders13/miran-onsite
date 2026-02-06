@@ -1,0 +1,109 @@
+module MiranAhmedWorkTrial
+
+fn get_associated_unique_reviews(@prior_cases: table, @person_info: PersonInfo) -> table {
+  // For each prior case, get reviews
+  pfor @case in @prior_cases {
+    get_reviews_for_case(case_id=@case["case_id"], person_info=@person_info) -> @case_reviews
+  } -> @all_reviews_raw
+
+  // Flatten and dedupe reviews
+  gen_table `Flatten @all_reviews_raw (which has case_reviews column containing tables) into one table with columns: review_id, summary, review_date_start, review_date_end. Remove duplicate review_ids.` -> @unique_reviews
+
+  // Get typologies for each review
+  pfor @review in @unique_reviews {
+    get_typologies_for_review(review_id=@review["review_id"]) -> @typologies
+    js_text %{ review["review_id"] }% -> @review_id
+    js_text %{ review["summary"] || "" }% -> @summary
+    js_text %{ review["review_date_start"] }% -> @review_date_start
+    js_text %{ review["review_date_end"] }% -> @review_date_end
+  } -> @reviews_with_typologies
+
+  return @reviews_with_typologies
+}
+
+fn get_reviews_for_case(@case_id: text, @person_info: PersonInfo) -> table {
+  navigate `https://fde-onsite-app.onrender.com/`
+
+  set_input `the input with placeholder "Enter query..."` to `@case_id`
+
+  // Check if case exists
+  gen_bool_with_page `is there a View case button visible` -> @case_exists
+
+  if @case_exists {
+    click `the View case button`
+
+    click `the View All button in Reviews panel`
+
+    // Extract review IDs from the reviews panel
+    extract_text_list `all review IDs (COIN-xxx-xxx or similar format) from the reviews panel` -> @review_ids
+
+    // For each review, get the dates
+    pfor @rid in @review_ids {
+      js_text %{ rid }% -> @review_id
+      
+      // Navigate fresh each iteration to ensure correct page state
+      navigate `https://fde-onsite-app.onrender.com/`
+      set_input `the input with placeholder "Enter query..."` to `@case_id`
+      click `the View case button`
+      click `the View All button in Reviews panel`
+      
+      click `@rid in the reviews panel`
+
+      // Get a short summary of the write-up
+      gen_text_with_page `Summarize the write-up content in 1-2 sentences` -> @summary
+
+      gen_bool_with_page `does the write-up have specific start and end dates (not "All time")` -> @has_clear_dates
+
+      if @has_clear_dates {
+        extract_text `the review period start date from the write-up` -> @raw_start
+        extract_text `the review period end date from the write-up` -> @raw_end
+      } else {
+        extract_text `the date from "Submitted at" in the top right` -> @raw_end
+        get_account_created_date(person_info=@person_info) -> @raw_start
+      }
+
+      // Standardize dates to MM/DD/YYYY
+      gen_text_with_code `Convert @raw_start to MM/DD/YYYY format` -> @review_date_start
+      gen_text_with_code `Convert @raw_end to MM/DD/YYYY format` -> @review_date_end
+    } -> @reviews
+  } else {
+    gen_table `Create empty table with columns: review_id, summary, review_date_start, review_date_end` -> @reviews
+  }
+
+  return @reviews
+}
+
+fn get_account_created_date(@person_info: PersonInfo) -> text {
+  navigate `https://fde-onsite-app.onrender.com/admin`
+
+  click `lookup a user`
+
+  set_input `the input with placeholder "Enter query..."` to `@person_info.userName`
+
+  click `the first view user`
+
+  // Extract account created date (formatted like 2024-01-01T10:00:00Z, just get the date part)
+  extract_text `the account created date (just the date part, not the time)` -> @account_created
+
+  return @account_created
+}
+
+fn get_typologies_for_review(@review_id: text) -> []AlertTypology {
+  navigate `https://fde-onsite-app.onrender.com/`
+
+  set_input `the input with placeholder "Enter query..."` to `@review_id`
+
+  // Check if case exists (view case button appears)
+  gen_bool_with_page `is there a View case button visible` -> @case_exists
+
+  if @case_exists {
+    click `the View case button`
+    click `the Alerts panel`
+    page_gen_with_code(type []AlertTypology, `the alert typologies`) -> @typologies
+  } else {
+    // Return empty array if case not found
+    page_gen_with_code(type []AlertTypology, `return an empty array`) -> @typologies
+  }
+
+  return @typologies
+}

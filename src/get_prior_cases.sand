@@ -1,0 +1,107 @@
+module MiranAhmedWorkTrial
+
+fn get_prior_cases(@person_info: PersonInfo, @coin_id: text) -> table {
+//   Get prior cases from both sources in parallel
+  async {
+    get_from_associated_entities(@person_info, @coin_id) -> @entities_cases
+  }
+
+  async {
+    get_from_admin_comments(@person_info) -> @comments_cases
+  }
+
+  async {
+    get_from_birddesk_search(@person_info) -> @birddesk_cases
+  }
+
+  // Combine all tables and dedupe
+  gen_table `Combine @entities_cases, @comments_cases, and @birddesk_cases into one table, removing duplicate rows. Keep just case number as a column called "case_id".` -> @combined_cases
+
+  return @combined_cases
+}
+
+fn get_from_associated_entities(@person_info: PersonInfo, @coin_id: text) -> table {
+  navigate `https://fde-onsite-app.onrender.com/`
+
+  set_input `the input with placeholder "Enter query...` to `@coin_id`
+
+  validate_exactly_one_view_case_button()
+
+  click `the View case button`
+
+  click `@person_info.userName's details`
+
+  // Wait for loading to finish
+  page_script %{
+    await new Promise(resolve => {
+      const check = () => {
+        const loading = document.querySelector('.animate-spin') || document.body.innerText.includes('Loading...');
+        if (!loading) resolve();
+        else setTimeout(check, 200);
+      };
+      check();
+    });
+  }%
+
+  // Extract prior cases from associated entities section
+  extract_table `the prior cases from associated entities` -> @cases
+
+  return @cases
+}
+
+fn get_from_admin_comments(@person_info: PersonInfo) -> table {
+  navigate `https://fde-onsite-app.onrender.com/admin`
+
+  click `lookup a user`
+
+  set_input `the input with placeholder "Enter query..."` to `@person_info.userName`
+
+  click `the first view user`
+
+  // Scrape all pages and collect case IDs
+  page_script %{
+    const allCases = [];
+    
+    // Helper to extract COIN-xxx-xxx from current page
+    const extractCases = () => {
+      const matches = document.body.innerText.match(/COIN-[A-Z0-9]+-[A-Z0-9]+/gi) || [];
+      matches.forEach(m => allCases.push(m));
+    };
+    
+    // Get first page
+    extractCases();
+    
+    // Check if Next is enabled and keep clicking
+    let nextBtn = [...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Next');
+    while (nextBtn && !nextBtn.hasAttribute('disabled')) {
+      nextBtn.click();
+      await new Promise(r => setTimeout(r, 500));
+      extractCases();
+      nextBtn = [...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Next');
+    }
+    
+    // Return unique cases
+    return [...new Set(allCases)];
+  }% -> @case_ids
+
+  // Convert to table
+  gen_table `Create a table with column "case_id" from @case_ids. If empty, return empty table with case_id column.` -> @cases
+
+  return @cases
+}
+
+fn get_from_birddesk_search(@person_info: PersonInfo) -> table {
+  navigate `https://fde-onsite-app.onrender.com/`
+
+  set_input `the input with placeholder "Enter query..."` to `@person_info.userName`
+
+  click `show all cases`
+
+  // Extract case names from the table
+  extract_text_list `all case names (COIN-xxx-xxx format) from the cases table` -> @case_ids
+
+  // Convert to table
+  gen_table `Create a table with column "case_id" from @case_ids. If empty, return empty table with case_id column.` -> @cases
+
+  return @cases
+}

@@ -1,0 +1,47 @@
+---
+description: Early termination statements: exit, exit_error, exit_cancel. Use rarely to stop the entire run with status and reason; prefer assertions or normal control flow for typical branching.
+globs:
+alwaysApply: true
+---
+
+# Early Termination
+You can use `exit` statements to perform early termination of the entire run and set its final status. This should be used rarely.
+
+Supported forms:
+- `exit` → immediately stop the run and mark it as "finished"
+- `exit_error` → immediately stop the run and mark it as "errored"
+- `exit_cancel` → immediately stop the run and mark it as "cancelled"
+
+Each statement can include an optional reason text for run history and debugging. This is recommended to help us understand why the run was early terminated later.
+
+## Syntax
+
+```sand
+exit "Rest of the program is not needed to complete the work"
+// Exit as error
+exit_error "Unexpected error occurred"
+// Exit as cancelled
+exit_cancel "User aborted during review step"
+```
+
+## Semantics
+Immediately stops the entire program (not just the current block/loop). Sets status as listed above and produces no return values.
+
+**Important:** Exits are for early termination and should be used rarely. Prefer regular control flow (`if/else`, `return`, loop control) for typical branching and completion paths.
+
+## Examples
+
+```sand
+fn main(@user_id: text) {
+  // Validate inputs with branching logic
+  if `@user_id is empty` {
+    exit_error "user_id is required"
+  }
+}
+```
+
+## Guidance
+- Prefer including a short, descriptive reason string; it appears in run history and helps debugging.
+- Use exits sparingly: they are intended for early termination paths, not as a primary control mechanism.
+- If you need to check a condition before failing, consider `assert` family (`assert`, `assert_with_code`, `assert_with_page`) for clearer intent and richer checks.
+

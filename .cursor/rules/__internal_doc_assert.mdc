@@ -1,0 +1,43 @@
+---
+description: Assertions: assert, assert_with_page, assert_with_code. Use for invariant checks and immediate failures; prefer if/else for recoverable branching. Includes examples and guidance on when to choose each.
+globs:
+alwaysApply: true
+---
+
+# Assert
+Often you want to exit the program if there is an irrecoverable error due to invalid inputs, invalid state, or unexpected behavior. Sand supports using asserts to check for invariants, validations, and general sanity checks throughout your program.
+
+Think assertions as a combindation of `gen_bool` and `exit` statement. If the condition is true, the program will continue, otherwise it will exit with an error.
+
+Sand supports 3 types of assertions: 
+- `assert` is the simplest form of assertion. It takes a condition and checks if it is true.
+- `assert_with_page` is a variant of `assert` that takes a condition and checks if it is true. It will receive the page content as context.
+- `assert_with_code` is a variant of `assert` that takes a condition and checks if it is true. It will generate a piece of code to check if the condition is true.
+
+## Assert Syntax
+
+```sand
+extract_text `the person's name` -> @name
+assert `@name is not empty and @name contains at least 2 characters`
+
+navigate "..."
+// This will receive the page content as context
+assert_with_page `there is a table on the page`
+
+extract_table `...` -> @table
+// This will generate a piece of code to check if the table is not empty. This is recommended if you are doing math, searching for values in tables, etc.
+assert_with_code `@table is not empty`
+```
+
+## When to use Assert vs If/Else
+**Use `assert` when:**
+- You want the program to **exit immediately** if a critical condition fails
+- The condition represents a **validation or sanity check** that must be true for the program to continue
+- Failure indicates a **fundamental problem** that cannot be recovered from
+- You're checking **preconditions** or **postconditions** that are essential for correctness
+
+**Use `if/else` when:**
+- You want to **handle different scenarios** and continue execution
+- The condition represents **business logic branching** rather than validation
+- You need to **recover gracefully** from different outcomes
+- You want to **collect results** from both success and failure cases

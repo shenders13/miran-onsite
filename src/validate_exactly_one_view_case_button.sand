@@ -1,0 +1,10 @@
+module MiranAhmedWorkTrial
+
+
+page_fn validate_exactly_one_view_case_button() {
+  page_gen_with_code(type bool, "There is not exactly one view case button on the page") -> @should_exit
+
+  if @should_exit {
+    exit_error "There is not exactly one view case button on the page"
+  }
+}

@@ -1,0 +1,107 @@
+---
+description: Loop constructs (for/while/pfor), break/continue semantics, index variables, pfor batch size, loop output tables, and browser-navigation scope rules. Use when implementing iteration or choosing between sequential vs. parallel loops; avoid for non-loop control flow.
+globs:
+alwaysApply: true
+---
+
+# Loops 
+Sand supports 3 types of loops: `for`, `while`, and `pfor` (parallel for). Each supports `break` and `continue` to control loop flow.
+
+## Syntax for each loop
+
+```sand
+// for loop
+for @item in @iterable {
+  // loop body
+}
+// parallel for loop
+pfor @item in @iterable {
+  // loop body
+}
+// while loop
+while @condition {
+  // loop body
+}
+```
+
+## Navigate scope
+`for` and `while` loops inherit the browser navigation context from their parent scope. This means if you navigate to a page before the loop, the loop body will continue to operate on that same page.
+
+`pfor` (parallel for) requires a re-navigate to the page before the loop body (if you want to act on a browser page). Each parallel iteration starts with a fresh browser context. This design prevents conflicts that would occur if multiple parallel iterations tried to interact with the same browser page simultaneously.
+
+```sand
+navigate "..."
+for @item in @iterable {
+  set_input "..." to "..." // This is okay
+}
+
+navigate "..."
+pfor @item in @iterable {
+  // Does not inherit the navigate scope, requires re-navigation to a new page
+  navigate "..."
+  set_input "..." to "..." 
+}
+```
+
+## index variable
+`for` and `pfor` supports an index variable. This is a `text` type representing the index of the current iteration.
+
+```sand
+for @item, @index in @iterable {
+  // loop body
+}
+pfor @item, @index in @iterable {
+  // loop body
+}
+```
+
+## Break and Continue
+Break and continue statements work similarly for `for` and `while` loops. However, `pfor` loops have a different behavior because the iterations are parallelized in batches.
+
+```sand
+for @item in @iterable {
+  // loop body
+  break     // exits the loop
+  continue  // skips to next iteration
+}
+```
+
+| Loop Type | `break` behavior | `continue` behavior |
+|-----------|------------------|---------------------|
+| `for`     | Exits immediately | Skips to next iteration |
+| `while`   | Exits immediately | Skips to next iteration |
+| `pfor`    | Exits after current batch completes | Ends current iteration; other parallel iterations continue |
+
+## Batch size
+`pfor` loops support a batch size. This will determine the max number of concurrent iterations. The default batch size is 5.
+
+```sand
+// #batch_size 10
+pfor @item in @iterable {
+  // loop body
+}
+```
+
+## Output tables
+Sand supports colloecting all variables collected in the loop body into an output table. Just by appending `-> @output_table` after the loop block you can further pass around and transform the output table in the next step.
+
+```sand
+pfor @item in @iterable {
+  gen_text `summarize @item` -> @summary // 'summary' is a new column in the output table
+  // It's common practice to use js block to put values from the item into the output table
+  js_text %{ item.id }% -> @id // 'id' is a new column in the output table
+} -> @output_table
+
+// @output_table will have columns: 'summary', 'id'
+// and rows containing the collected data from each iteration:
+//   Row 1: summary='...summary for item 1...', id='1'
+//   Row 2: summary='...summary for item 2...', id='2'
+```
+
+### Loop comparison (reference)
+
+| Loop Type | Inherits Browser Context | Supports Index Variable | Supports Batch Size | Supports Loop Output Table |
+|-----------|-------------------------|-------------------------|---------------------|---------------------------|
+| `for`     | Yes                     | Yes                     | No                  | Yes                       |
+| `while`   | Yes                     | No                      | No                  | Yes                       |
+| `pfor`    | No                      | Yes                     | Yes                 | Yes                       |

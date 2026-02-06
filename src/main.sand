@@ -1,5 +1,55 @@
 module MiranAhmedWorkTrial
 
+
+
 fn main() {
-  navigate "https://withforge.com"
+  "COIN-124232-323443" -> @coin_id
+
+  // Navigate to the alerts panel in BirdDesk and extract the list of alert typologies for this alert.
+  get_alert_typologies_from_birddesk(@coin_id) -> @alert_typologies
+
+  // Navigate to the transactions panel in BirdDesk and extract the list of alerted transactions for this alert.
+  get_alerted_transactions(@coin_id) -> @alerted_transactions
+
+  // Get the alerted user id from the alerted transactions.
+  get_alerted_user_id(@alerted_transactions) -> @alerted_user_id
+
+  // Get the person details from the alerted user id.
+  get_person_details(@alerted_user_id)-> @person_info
+
+  //getting payment methods, risk if different name
+  get_payment_methods(@person_info) -> @payment_methods
+
+  //getting transacttions from admin and using chain tracer to get risk scores
+  get_transactions_for_user(@person_info) -> @transactions_for_user
+
+  //getting blocked transactions summary of dates and daddresses and why they were blocked
+  get_blocked_transactions_summary(@person_info) -> @blocked_transactions_summary
+
+  //get prior cases from 3 sources
+  get_prior_cases(@person_info, @coin_id) -> @prior_cases
+
+
+  // get associated unique reviews 
+  get_associated_unique_reviews(@prior_cases, @person_info) -> @associated_unique_reviews
+
+  //events pulling
+  get_events(@person_info, @associated_unique_reviews) -> @events
+
+
+  
+  // Build the report interface with all collected data
+  build_report_interface(
+    person_info=@person_info,
+    payment_methods=@payment_methods,
+    transactions_for_user=@transactions_for_user,
+    blocked_transactions_summary=@blocked_transactions_summary,
+    prior_cases=@prior_cases,
+    associated_unique_reviews=@associated_unique_reviews,
+    events=@events,
+    alert_typologies=@alert_typologies,
+    alerted_transactions=@alerted_transactions
+  ) -> @report_interface
+
+
 }

@@ -1,0 +1,28 @@
+---
+description: Boolean primitives: gen_bool, gen_bool_with_code, gen_bool_with_page. Use for validations and branching decisions; prefer _with_code for math/search/precise checks and _with_page for DOM-context checks.
+globs:
+alwaysApply: true
+---
+
+# Boolean
+
+Sand supports generating boolean values using
+- `gen_bool`: generate a boolean value using a prompt
+- `gen_bool_with_code`: generate a boolean value using prompt, underneath it will generate a piece of javascript code to compute the boolean value. You should use this if you are doing math, searching for values in tables, etc.
+- `gen_bool_with_page`: generate a boolean value using prompt, but have context of the current browser page
+
+
+```sand 
+gen_bool `randomly return true or false` -> @condition
+```
+
+```sand
+fn 
+extract_table `the transactions table` -> @transactions_table
+gen_bool_with_code `is there a transaction with amount greater than $1000` -> @has_transaction_with_amount_greater_than_1000
+```
+
+```sand
+navigate "https://github.com/myorg/myrepo/pulls"
+gen_bool_with_page `are there any open pull requests that need review` -> @has_pending_reviews
+```

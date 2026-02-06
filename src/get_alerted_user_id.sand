@@ -1,0 +1,8 @@
+module MiranAhmedWorkTrial
+
+
+fn get_alerted_user_id(@alerted_transactions: []AlertedTransaction) -> text {
+  gen_with_code(type text, `The user_id from the first row in @alerted_transactions`) -> @alerted_user_id
+
+  return @alerted_user_id
+}

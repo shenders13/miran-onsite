@@ -1,0 +1,22 @@
+module MiranAhmedWorkTrial
+
+type PaymentMethod {
+  name: text,           // Account holder name
+  type: text,           // "card", "bank", or "fedwire"
+  details: text,        // Combined info (e.g., "ending in 2109, expires 2024-01-01")
+  is_blacklisted: bool,
+}
+
+fn get_payment_methods(@person_info: PersonInfo) -> []PaymentMethod {
+    navigate `https://fde-onsite-app.onrender.com/admin`
+
+    click `lookup a user`
+
+    set_input `the input with placeholder "Enter query...` to `@person_info.userName`
+
+    click `the first view user`
+
+    page_gen_with_code(type []PaymentMethod, `the payment methods`) -> @payment_methods
+
+    return @payment_methods
+}

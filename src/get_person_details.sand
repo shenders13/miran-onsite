@@ -1,0 +1,23 @@
+module MiranAhmedWorkTrial
+
+type PersonInfo{
+    name: text,
+    userName:text, 
+    dob: text,
+    address: text,
+    phone:text,
+}
+
+fn get_person_details(@person_id: text) -> PersonInfo {
+  navigate `https://fde-onsite-app.onrender.com`
+
+  set_input `the input with placeholder "Enter query...` to `@person_id`
+
+  click `the first view case button`
+
+  click `$@person_id details`
+
+  page_gen_with_code(type PersonInfo, `the person details`) -> @person_info
+
+  return @person_info 
+}

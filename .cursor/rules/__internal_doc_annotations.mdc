@@ -1,0 +1,100 @@
+---
+description: Sand annotations for tuning pfor batch size, LLM model override, skipping code cache, and adding searchable run tags. Use to control parallelism, model selection, caching behavior, and run metadata; avoid for general control flow or browser/page actions.
+globs:
+alwaysApply: true
+---
+
+# Miscellaneous Annotations
+Sand supporst some miscellaneous annotations that let you have control over the underlying implementation of primitives.
+
+## Batch Size
+Let you control the batch size of `pfor` parallel for loop using the `#batch_size` annotation.
+
+```sand
+// #batch_size 5
+pfor @item in @items {
+  // process each item
+}
+```
+
+## LLM Model Override
+For statements that uses LLM to generate answers, you can override the model used by adding a comment with the model name using the `#model` annotation.
+
+```sand
+// #model gpt-4o-mini
+gen_text `...` -> @text
+```
+
+## Skipping Code Cache
+We implement different caching mechanisms for actions that generates code. You can skip that logic entirely by adding a comment with the `#skip_code_cache` annotation. You want this when you know the implementation should always be re-generated. 
+
+```sand
+// #skip_code_cache
+gen_table `Create a random table with 3 columns and 3 rows and fill it with random text data` -> @table
+// #skip_code_cache
+gen_bool_with_code `...` -> @bool
+// #skip_code_cache
+gen_text_with_code `...` -> @text
+```
+
+## Ignoring Unused Warnings
+You can suppress "unused function" warnings by adding the `#ignore_unused` annotation. This is useful for helper functions that you plan to use later, or functions that are called externally but not within your Sand code.
+
+```sand
+// This function won't show an "unused" warning
+// #ignore_unused
+fn legacy_helper() {
+  // ...
+}
+
+// Works with external functions too
+// #ignore_unused
+external deprecated_fn() from "./lib.js" "oldFunction"
+```
+
+## Ignoring Unused Output Warnings
+You can suppress "not using output" warnings from function calls by adding "-> _" after the function call.
+```sand
+fn returns_value() -> { result: text } {
+  gen_text `Generate some text` -> @text
+  return { result: @text }
+}
+
+fn main() {
+  // This will warn: "Not using output from function 'returns_value'"
+  returns_value()
+
+  // This won't warn - output is explicitly ignored
+  returns_value() -> _
+}
+```
+
+## Run tags
+You can add tag function parameters to have them be searchable in the run history later. Say you want to map each program run to a specific external ID in the customer's system, you can add a tag to the parameter so you can query all runs by that external ID in the UI later.
+
+```sand
+fn investigate_user_workflow(
+  // #tag
+  @user_id: text // user_id will become a searchable tag in the run history
+) {
+  // ...
+}
+
+// You can rename the tag to whatever you want. Here the tag name will show up as "external_user_id" in the run history
+fn investigate_user_workflow(
+  // #tag external_user_id
+  @user_id: text
+) {
+  // ...
+}
+
+fn investigate_user_workflow_producer() {
+  navigate "https://sheets.google.com/exampleSheetId/edit#gid=0"
+  extract_table `the users table` -> @users_table
+  pfor @row in @users_table {
+    // `queue` will put the tag values into the run history database
+    queue investigate_user_workflow(user_id=@row["user_id"])
+  }
+}
+```
+

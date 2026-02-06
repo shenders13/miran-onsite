@@ -1,0 +1,49 @@
+---
+description: Binding external TS/JS functions via external, and invoking in Sand or page_script. Use for complex or reusable logic; prefer gen_* when prompts suffice.
+globs:
+alwaysApply: true
+---
+
+# External JS Functions
+When the logic is more complex than a few lines, you should use an externally declared JS function.
+
+First, create a JavaScript function in a .ts file.
+
+```ts
+// Sand doesn't have number type, so we use string to represent numbers. Hence the string conversion.
+export function add(a: string, b: string) {
+  return String(text_to_number(a) + text_to_number(b));
+}
+
+// This is a helper function to convert text to number as demonstration for using helper functions in JS.
+function text_to_number(text: string) {
+  return parseFloat(text)
+}
+```
+
+Then, declare an external binding to this function using `external` top level declaration.
+
+```sand
+external add(@a: text, @b: text) -> text 
+  from "./add.ts" "add"
+```
+
+Then, you can use the JS function in a Sand function.
+
+```sand
+fn main() {
+  js_text %{ "1" }% -> @a
+  js_text %{ "2" }% -> @b
+  add(a=@a, b=@b) -> @result
+}
+```
+
+You can also invoke this function in the current browser page. 
+```sand
+fn main() {
+  navigate "https://example.com"
+  js_text %{ "1" }% -> @a
+  js_text %{ "2" }% -> @b
+  page_script add(a=@a, b=@b) -> @result
+}
+```

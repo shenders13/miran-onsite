@@ -1,0 +1,57 @@
+---
+description: Quick start for Sand: main entrypoint, navigate, and simple browser actions. Use as an introductory example to verify setup and basic flow.
+globs:
+alwaysApply: true
+---
+
+# Sand programming langauge guide
+
+Sand is a new meta programming language that uses the power of LLMs and Browsers to encode arbitray human processes. 
+
+
+## Hello world
+Every Sand program starts with an `main` function. This is the entrypoint of the program.
+
+Here is a quick hello world example to show case going to google
+and performing a google search. 
+
+```sand
+fn main() {
+  // A navigate step will boot up a new browser instance
+  navigate "google.com"
+  // All the steps after navigate will act on that browser context
+  set_input `the search bar` to `Hello world`
+  click `the search button`
+  // At this point, we will be on the search results of the google page
+}
+```
+
+# Core data types and primitive actions
+Sand uses the following data types for passing data around: 
+- **text**: String/text values
+- **text_list**: List of text values
+- **bool**: true or false
+- **table**: 2D tabular data with headers and rows
+- **record**: Record/object structure. Right now this can only be created by looping over a table and accessing the row record inside a loop block.
+- **file**: Holds data for a PDF or an image
+- **file_list**: List of files
+- **interface**: A just-in-time generated interface. Can be produced either by a markdown like template, or a React component.
+- **json**: A serializable JavaScript value. Usually returned by a `js` action.
+
+# Declaring static variables
+Sand does not support passing a inlined static value directly in a statement. So you much declare the variable value in a js statement before hand before you can use it.
+
+```Sand 
+js_text %{ "text1" }% -> @text1
+js_text %{ "text2" }% -> @text2
+function_name(@text1, @text2)
+```
+
+```Sand
+// It's common to define a static variable using js_table
+js_table %{ { headers: ['Column 1', 'Column 2'], rows: [['Row 1', "Row 2"], ['Row 3', "Row 4"]] } }% -> @people_table
+
+pfor @row in @people_table {
+  // process each row
+}
+```

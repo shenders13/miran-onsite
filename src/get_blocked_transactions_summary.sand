@@ -1,0 +1,15 @@
+module MiranAhmedWorkTrial
+
+fn get_blocked_transactions_summary(@person_info: PersonInfo) -> table {
+    navigate `https://fde-onsite-app.onrender.com/admin`
+
+    click `lookup a user`
+
+    set_input `the input with placeholder "Enter query..."` to `@person_info.userName`
+
+    click `the first view user`
+
+    page_gen_with_code(type table, `the manual reviews panel`) -> @blocked_transactions_summary
+
+    return @blocked_transactions_summary
+}

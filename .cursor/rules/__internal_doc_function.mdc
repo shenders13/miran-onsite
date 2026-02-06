@@ -1,0 +1,96 @@
+---
+description: Defining functions, argument passing (positional/named), return destructuring, and navigation-scope isolation. Use for structuring programs and reusable logic; remember child functions must re-navigate for page context.
+globs:
+alwaysApply: true
+---
+
+# Function 
+
+Functions are the core building blocks of Sand. You can define a function using the `fn` keyword. 
+
+- Function names are unique across the entire module. 
+- Function can only be defined at top level. 
+- Function parameters and returns types must always be declared. 
+- Function can only return a record-like type.
+- Function return values must be accessed by de-structuring the exact field name.
+
+```sand
+module FunctionExample
+
+fn main() {
+  navigate "https://wikipedia.org/wiki/Sand_(programming_language)"
+  extract_text `the content of the page` -> @content
+  // You must de-structure the return values
+  summerize(@content) -> { summary: @summary }
+  // You can use shorthand (punning) for return values
+  summerize(@content) -> { @summary }
+  // You can use named arguments passing to make it parameter assignment more explicit
+  summerize(input=@content) -> { summary: @summary }
+}
+
+// You can add comments to the function
+// This will becomes documentation when you hover over the function
+fn summerize(@input: text) -> { summary: text } { 
+  gen_text `Summarize @input` -> @summary
+  return { summary: @summary }
+}
+```
+
+## Function argument passing styles
+
+Functions support both positional and named argument passing. 
+
+- The name of the argument is the name of the parameter in the function definition.
+- You can mix both styles in the same function call, but positional arguments must come before named arguments.
+- It is recommended to use named arguments when the number of arguments is greater than 3.
+
+```sand
+fn some_function(@arg1: text, @arg2: text) {
+  // function body
+}
+
+// Positional argument passing
+some_function(@arg1, @arg2)
+// Named argument passing
+some_function(arg1=@arg1, arg2=@arg2)
+// Mixed argument passing
+some_function(@arg1, arg2=@arg2)
+```
+
+## Function's effect on navigation scope
+Function block creates a new navigation scope. You must navigate to a page before calling a function that requires a page context, even if the parent function already navigated to the page. If you want to divide work into multiple functions, right now you want to re-navigate in the child function.
+
+The reason for this design decision: it is easier to auto-parallelize work automatically if we can gaurentee that functions cannot perform side effect on a navigated page in parent scope.
+
+```sand
+fn main() {
+  gen_text `"https://wikipedia.org/wiki/Sand_(programming_language)"` -> @url
+  navigate `@url`
+  extract_content(@url) -> { content: @content }
+}
+
+fn extract_content(url: text) -> { content: text } {
+  // You must navigate to a page before calling a function that requires a page context, even if the parent function already navigated to the page.
+  navigate `@url`
+  extract_text `the content of the page` -> @content
+  return { content: @content }
+}
+```
+
+## Using `page_fn` to abstract away actions done on a page
+
+If you explicitly want to create a function that inherits the navigation scope from the parent function, you can use `page_fn`.
+
+```sand
+page_fn do_something_on_page() {
+  click `the button`
+}
+```
+
+When calling a `page_fn`, it will error if we don't have a navigate in the parent function.
+
+```sand
+fn main() {
+  do_something_on_page() // Error: Must navigate first before calling do_something_on_page()
+}
+```

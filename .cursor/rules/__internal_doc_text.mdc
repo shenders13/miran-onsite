@@ -1,0 +1,47 @@
+---
+description: Text primitives: gen_text, extract_text(_list), gen_text_with_page, and deterministic gen_text_with_code. Use for text generation, extraction, and exact operations; avoid for tabular/file UI concerns.
+globs:
+alwaysApply: true
+---
+
+# Text
+
+Store a literal text to a variable 
+```sand 
+gen_text `"John Doe"` -> @person_name 
+```
+Generate text using a prompt
+```sand 
+gen_text `Create a simple poem.` -> @poem_text_var
+```
+
+Extracting text on a page
+```sand 
+navigate "example.com/profile/123"
+extract_text `The the last name of the person on this profile`
+   -> @last_name
+```
+
+You can also extract multiple text values from a page using `extract_text_list`. 
+```sand
+navigate "google.com/search?q=sand"
+extract_text_list `All the titles on this page` -> @titles
+```
+
+Note, extract is more like a find/search, if you want to summarize content on a webpage, you want to use `gen_text_with_page` rather than `extract_text`. (extract_text will error because we validate that the content returned exist verbatim on the webpage)
+```sand
+gen_text_with_page `Summarize the career achievements of this person on the page` 
+```
+
+Referencing previous variables in gen_text to generate more text
+```sand
+gen_text `Create a love letter to @person_name` -> @letter
+```
+
+For tasks requiring deterministic operations, you should use gen_text_with_code. This will internally generate a piece of js code to compute the result. It's critical that we use this if we dealing with things like counting, math, searching for values in tables, doing exact match comparisons and etc. 
+```sand
+gen_text_with_code `Count the number of letters in @person_name` -> @letter_count
+```
+```sand
+gen_text_with_code `Find the largest number in the 'Amount' column in @transactions_table` -> @amount
+```

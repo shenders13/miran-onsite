@@ -1,0 +1,29 @@
+---
+description: Queueing functions for fan-out execution. Schedule independent runs with queue; async, non-blocking, no return values. Use to process large datasets or parallelize work across runs; avoid when in-run return values or strict ordering are required.
+globs:
+alwaysApply: true
+---
+
+# Queueing functions 
+
+For simple runs, you can just click 'start' button in the UI to run the function.
+
+But often you want to run many instances of a function with different inputs. The recommended approach is to create a producer/feeder function that enqueues the function calls.
+
+To queue a function call, simply prefix it with the `queue` keyword. This schedules the function to run as a separate, independent execution with the provided parameters.
+
+Key points about queued functions:
+- Each `queue` call creates a new run that executes independently from the current run
+- Queued functions run asynchronously - they don't block the current execution
+- Any return values from queued functions are discarded since they executed in a separate run
+- Queued runs appear as separate entries in the run history and can be monitored independently
+- This is ideal for processing large datasets where you want to parallelize work across many function instances
+
+```sand
+fn main() {
+  navigate "https://sheets.google.com/exampleSheetId/edit#gid=0"
+  extract_table `the users table` -> @users_table
+  pfor @row in @users_table {
+    queue main(user_id=@row["user_id"])
+  }
+}

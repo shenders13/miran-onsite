@@ -1,0 +1,23 @@
+module MiranAhmedWorkTrial
+
+
+type AlertTypology { 
+  title: text,
+  description: text,
+}
+
+fn get_alert_typologies_from_birddesk(@coin_id: text) -> []AlertTypology {
+  navigate "https://fde-onsite-app.onrender.com"
+
+  set_input `the input with placeholder "Enter query...` to `@coin_id`
+
+  validate_exactly_one_view_case_button()
+
+  click `the View case button`
+
+  click `the Alerts panel`
+
+  page_gen_with_code(type []AlertTypology, "The alert typologies") -> @alert_typologies
+
+  return @alert_typologies
+}
